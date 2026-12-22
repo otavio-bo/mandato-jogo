@@ -1,0 +1,11 @@
+# Configuração do Render: site estático, sem etapa de construção.
+services:
+  - type: web
+    name: mandato-jogo
+    runtime: static
+    buildCommand: echo "sem etapa de construcao"
+    staticPublishPath: ./jogo
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff

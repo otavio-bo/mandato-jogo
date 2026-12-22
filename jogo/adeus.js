@@ -1,0 +1,31 @@
+// Os últimos meses de quem não pode mais disputar a eleição, e a carta que fica na gaveta.
+import * as M from './motor.js'; import * as G from './governo.js'; import './economia.js';
+const { noticia, rnd } = M, { CENA, EXTRA } = G, cl = (x, a = 0, b = 100) => Math.max(a, Math.min(b, x)), guarda = (S, k, v, t) => () => { (S.g.adeus ??= {})[k] = v; return t; };
+const QUANDO = { 168: 'cafe', 138: 'perdao', 104: 'livro', 47: 'papeis', 9: 'carta' };
+export const CARTA = {
+  conselho: ['Um conselho sincero', 'Durma antes de responder a qualquer coisa. E coma alguma coisa verde de vez em quando.'],
+  lista: ['A lista do que deu errado', 'Página um: o que eu não consegui. Página dois: o que eu não tive coragem. Comece pela dois.'],
+  piada: ['Uma piada e um telefone', 'O sofá do gabinete é horrível, e a culpa não é minha. Se a noite for longa, liga para este número.'],
+};
+const PASSO = {
+  cafe: S => ({ t: 'O café veio frio', x: `Ninguém mais corre quando você chama. Metade do gabinete já almoça com ${S.g.el?.suc || 'quem vem depois'}, e a outra metade com ${S.g.el?.riv?.n || 'a oposição'}. Faltam cinco meses.`, m: 'cas', rec: 0, o: [
+    ['Usar o tempo para uma última briga', { cap: 9, cong: -4 }, 'Quem não disputa mais eleição pode falar tudo'], ['Viajar pelo país e agradecer', { a: 1.5, v: { est: -5 } }, 'Sem palanque, só café e cadeira de plástico'], [`Entregar a agenda a ${S.g.el?.suc || 'quem disputa'}`, { fn: () => { if (S.g.el) S.g.el.x += 1.4; return 'As visitas, os discursos e as fotos agora têm outro rosto. Você assiste da segunda fila.'; } }, 'Ajuda na eleição']] }),
+  perdao: () => ({ t: 'Três pastas e uma caneta', x: 'No fim do mandato, a lei deixa você perdoar quem quiser. A pilha na mesa tem um nome em cada pasta.', m: 'jus', rec: 0, o: [
+    ['Perdoar quem furtou comida', { g: { baixa: 5, media: -1 }, i: { seg: -.5 }, fn: c => guarda(c.S, 'perdao', 'comida', 'Saíram 412 pessoas numa manhã de sexta. Uma delas levou pão para a guarita.')() }, 'Pequenos furtos, penas longas'], ['Perdoar alguém da sua campanha', { cap: 10, g: { media: -8, jovens: -5 }, i: { cor: 3 }, fn: c => guarda(c.S, 'perdao', 'amigo', 'A nota saiu às onze e meia da noite de um feriado. Todo mundo leu.')() }, 'O partido não esquece um favor'],
+    ['Perdoar soldados que se recusaram a atirar', { g: { jovens: 4, mil: -5 }, i: { lib: 2 }, fn: c => guarda(c.S, 'perdao', 'soldado', 'Um deles mandou uma carta sem assinatura: “Obrigado por ler até o fim”.')() }, 'Eram três, num protesto de anos atrás'], ['Não assinar nenhuma', { g: { media: 2 } }, 'As pastas voltam para o armário']] }),
+  livro: () => ({ t: 'Quatrocentas páginas', x: 'Uma editora quer o livro da sua vida e já escolheu a foto da capa. Só falta você decidir o que vai estar dentro.', m: 'cas', rec: 1, o: [
+    ['Contar tudo, com nomes', { g: { media: 5, jovens: 2 }, cong: -7, fn: c => guarda(c.S, 'livro', 'tudo', 'Três políticos pediram para ler antes. Um deles pediu para sair do capítulo nove.')() }, 'O Congresso vai odiar'], ['Contar só o que ficou bonito', { cap: 4, g: { media: -2 }, fn: c => guarda(c.S, 'livro', 'bonito', 'A editora elogiou o texto e perguntou, com jeito, onde estava o segundo ano.')() }, 'Ninguém briga com você'],
+    ['Escrever só para a família', { v: { est: -8, fam: 9 }, fn: c => guarda(c.S, 'livro', 'familia', 'São 31 páginas, grampeadas em casa. Tem uma receita no meio.')() }, 'Uma tiragem de cinco exemplares']] }),
+  papeis: () => ({ t: 'Onde vão morar os papéis?', x: 'São onze caminhões de documentos, cartas e presentes estranhos. Entre eles, um tapete com o seu rosto.', m: 'edu', rec: 0, o: [
+    ['Um arquivo aberto na capital', { pib: -.02, g: { media: 4 }, i: { lib: 1.5 }, fn: c => guarda(c.S, 'papeis', 'capital', 'Qualquer pessoa pode pedir qualquer pasta. A primeira a chegar tinha dezesseis anos.')() }, 'Tudo à vista, até o que envergonha'], ['A escola onde você estudou', { g: { jovens: 4, baixa: 2 }, fn: c => guarda(c.S, 'papeis', 'escola', 'A biblioteca ganhou duas salas novas. O tapete ficou no corredor, e as crianças pulam por cima.')() }, 'Uma cidade inteira vai se orgulhar'],
+    ['Lacrar por trinta anos', { cap: 5, g: { media: -4 }, i: { cor: 1.5 }, fn: c => guarda(c.S, 'papeis', 'lacre', 'As caixas receberam uma fita vermelha e uma data. Já existem três teorias sobre o que há nelas.')() }, 'Evita perguntas']] }),
+  carta: S => ({ t: 'A carta na gaveta', x: 'É costume deixar uma carta para quem vem depois. A folha está em branco, e o relógio da sala parece mais alto que de dia.', m: 'cas', rec: 0, o: [
+    ['Escrever um conselho sincero', { v: { est: -4 }, fn: c => guarda(c.S, 'carta', 'conselho', 'Você escreveu, rasgou e escreveu de novo. A segunda ficou mais curta.')() }, 'Quem chegar começa com mais calma'], ['Deixar a lista do que deu errado', { i: { cor: -1 }, fn: c => guarda(c.S, 'carta', 'lista', 'Foram duas páginas. A segunda doeu mais.')() }, 'Quem chegar conhece os problemas'], ['Deixar uma piada e um telefone', { g: { media: 1 }, fn: c => guarda(c.S, 'carta', 'piada', 'Você riu alto, numa sala vazia. A segurança bateu na porta para saber se estava tudo bem.')() }, 'Quem chegar vai rir no primeiro dia']] }),
+  lida: S => { const [t, x] = CARTA[S.g.adeus?.carta] || CARTA.conselho, de = S.g.adeus?.de || 'quem saiu'; return { quem: [de, 'Governou antes de você'], t: 'Havia uma carta na gaveta', x: `A letra é de ${de}: “${x}”`, m: 'cas', rec: 0, o: [
+    ['Guardar no bolso do paletó', { v: { est: -12 }, cap: 3 }, 'Vale ler de novo nos dias ruins'], ['Ligar para agradecer', { a: 1, cong: 3 }, `${de} ainda conhece todo mundo no Congresso`], ['Mostrar à imprensa', { g: { media: 3, jovens: 1 }, cong: -2 }, 'Uma cena rara: dois governos que se respeitam']] }; },
+};
+CENA.adeus = (S, d) => ({ cena: d.p === 'lida' ? 'Primeiro dia no gabinete' : 'Últimos meses de governo', ...PASSO[d.p](S, d) });
+EXTRA.dia.push(S => {
+  const g = S.g, a = g.adeus; if (a?.carta && g.suc > (a.s || 0) && a.de && a.de !== g.perfil.nome && !g.res?.lida) { a.s = g.suc; if (g.res) g.res.lida = 1; S.dec.push({ k: 'adeus', p: 'lida', a: {} }); return; }
+  if (!g.el?.suc || g.reg === 'a') return; const p = QUANDO[g.man.fim - S.dia]; if (!p) return; if (p === 'cafe') g.adeus = { s: g.suc || 0, de: g.perfil.nome }; S.dec.push({ k: 'adeus', p, a: {} });
+});

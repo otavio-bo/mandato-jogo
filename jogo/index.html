@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Mandato</title>
+<meta name="claude:search" content="Jogo de estratégia em tempo real em que a pessoa governa um país real: cria seu presidente e partido, escolhe ministros, define impostos, incentiva setores, negocia leis no Congresso, enfrenta a oposição, faz campanha e debate, decide crises, liga para outros líderes e trava guerras contra 196 países. Tem doze histórias em capítulos, cenários como pandemia e crise econômica, conquistas e três partidas salvas. Mapa com relevo e ilustrações na cor do governo. Parecido com Democracy, Suzerain, War e Hearts of Iron.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Governe um país de verdade: monte a equipe, cuide das contas, negocie leis e enfrente guerras. Jogo de estratégia grátis, direto no navegador.">
+<meta name="theme-color" content="#0b1b33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23143a78'/%3E%3Cpath d='M16 5l11 6v2H5v-2zM7 15h3v8H7zm7.500 0h3v8h-3zM22 15h3v8h-3zM5 25h22v2H5z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Libre+Franklin:wght@400;500;600;800&family=Mrs+Saint+Delafield&family=Old+Standard+TT:wght@400;700&display=swap">
+<link rel="stylesheet" href="tela.css">
+</head><body>
+<header id="topo" hidden>
+  <div id="quem"></div>
+  <div id="kpis"></div>
+  <div class="tempo" role="group" aria-label="Velocidade do tempo"><button id="pausa"></button><button data-vel="1" aria-label="Velocidade 1">1×</button><button data-vel="2" aria-label="Velocidade 2">2×</button><button data-vel="3" aria-label="Velocidade 3">3×</button><button data-a="ajuda" aria-label="Ajuda e opções">?</button></div>
+</header>
+<main>
+  <nav id="trilho" aria-label="Áreas do governo" hidden></nav>
+  <aside id="lado"><div id="corpo"><p>Carregando o mundo…</p></div></aside>
+  <div id="mapa"><canvas id="cv" tabindex="0" aria-label="Mapa do mundo. Use a busca para escolher um país pelo teclado."></canvas>
+    <div id="modos" role="group" aria-label="O que o mapa mostra"></div>
+    <div id="zoom"><button data-z="1.5" aria-label="Aproximar">+</button><button data-z="0.667" aria-label="Afastar">−</button><button data-z="0" aria-label="Ir para o meu país"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></button></div>
+    <div id="leg"></div><div id="avisos" aria-live="polite"></div>
+  </div>
+</main>
+<div id="veu" hidden><div id="caixa" role="dialog" aria-modal="true" aria-labelledby="cxT" tabindex="-1"></div></div>
+<div id="guia" hidden><div id="foco"></div><div id="fala" role="dialog" aria-live="polite" aria-labelledby="gT" tabindex="-1"></div></div>
+<script type="module" src="tela.js"></script>
+</body></html>

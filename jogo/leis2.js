@@ -1,0 +1,19 @@
+// Mais leis para propor. Mesmo formato de LEIS, em governo.js.
+import { LEIS } from './governo.js';
+const tem = l => (r, p) => l.split(' ').includes(p.id);
+Object.assign(LEIS, {
+  creche: { c: 'Serviços', n: 'Creche para toda criança', x: 'Vaga garantida até os cinco anos. Mães e pais voltam ao trabalho.', pos: [-.7, -.3], cap: 9, gr: { baixa: 7, trab: 5, media: 4, emp: -1 }, ef: { gas: .45, edu: 4, g: .1 }, ini: tem('SWE NOR DNK FIN ISL DEU FRA') },
+  transp: { c: 'Serviços', n: 'Ônibus e metrô de graça', x: 'Ninguém paga passagem. As cidades recebem a conta.', pos: [-1.1, -.4], cap: 10, gr: { baixa: 9, jovens: 7, trab: 6, emp: -2, media: -1 }, ef: { gas: .6, amb: 3 }, ini: tem('LUX MLT') },
+  acucar: { c: 'Serviços', n: 'Imposto sobre refrigerante e doce', x: 'Menos açúcar no copo e mais dinheiro para hospitais.', pos: [-.3, -.1], cap: 6, gr: { apos: 1, media: 1, baixa: -4, emp: -3, jovens: -2 }, ef: { rec: .1, sau: 3 }, ini: tem('MEX GBR FRA PRT ZAF CHL HUN NOR FIN IRL PHL THA SAU') },
+  aluguel: { c: 'Trabalho e renda', n: 'Limite para o preço do aluguel', x: 'Alivia quem mora de aluguel. Com o tempo, sobram menos casas para alugar.', pos: [-1.1, -.1], cap: 9, gr: { baixa: 5, jovens: 8, trab: 3, emp: -7, apos: -2 }, ef: { infl: -.2, g: -.08, inf: -1 } },
+  terra: { c: 'Trabalho e renda', n: 'Dividir terras sem uso', x: 'Fazendas paradas viram lotes para quem quer plantar.', pos: [-1.3, -.1], cap: 14, gr: { baixa: 7, trab: 4, campo: -8, emp: -5 }, ef: { gas: .2, infl: -.1, g: .05 }, dif: -6 },
+  fundo: { c: 'Economia', n: 'Poupança para as próximas gerações', x: 'Todo ano, uma parte da riqueza fica guardada e ninguém pode mexer.', pos: [.2, -.1], cap: 10, gr: { jovens: 3, media: 3, emp: 3, baixa: -3, trab: -1 }, ef: { gas: .5, g: .2 }, ini: tem('NOR ARE QAT KWT SGP SAU') },
+  vazio: { c: 'Economia', n: 'Imposto sobre imóvel vazio', x: 'Quem tem casa fechada paga mais. Muitas voltam a ter gente.', pos: [-.8, -.2], cap: 8, gr: { jovens: 5, baixa: 3, emp: -5, media: -2 }, ef: { rec: .15, inf: 1 } },
+  crianca: { c: 'Segurança', n: 'Redes sociais só a partir dos 16 anos', x: 'As plataformas têm que conferir a idade. Pais aplaudem, e filhos descobrem atalhos.', pos: [0, .3], cap: 7, gr: { media: 5, apos: 4, jovens: -8, emp: -2 }, ef: { sau: 1.5, edu: 2, lib: -2 }, ini: tem('AUS') },
+  porte: { c: 'Segurança', n: 'Facilitar o porte de armas', x: 'Mais gente armada, para o bem e para o mal.', pos: [.6, .9], cap: 9, gr: { campo: 6, mil: 3, jovens: -5, media: -4 }, ef: { seg: -4, lib: 1 }, ini: tem('USA') },
+  corpo: { c: 'Segurança', n: 'Câmera na farda da polícia', x: 'Tudo gravado. Menos abuso, menos mentira, mais confiança.', pos: [-.2, -.7], cap: 7, gr: { jovens: 6, baixa: 3, media: 2, mil: -5 }, ef: { seg: 1.5, lib: 3, cor: -2, gas: .05 } },
+  limpa: { c: 'Democracia', n: 'Condenado não pode ser candidato', x: 'Quem foi condenado por roubo de dinheiro público fica fora da eleição.', pos: [0, .1], cap: 11, gr: { media: 6, trab: 2, jovens: 3 }, ef: { cor: -7 }, dif: -16, ini: tem('BRA') },
+  voto16: { c: 'Democracia', n: 'Votar a partir dos 16 anos', x: 'Milhões de eleitores novos, com pressa e com opinião.', pos: [-.4, -.8], cap: 8, gr: { jovens: 9, apos: -3, campo: -1 }, ef: { lib: 3, edu: 1 }, ini: tem('BRA ARG AUT ECU CUB NIC MLT'), q: S => S.g.reg === 'd' },
+  plast: { c: 'Meio ambiente', n: 'Fim do plástico que se usa uma vez', x: 'Canudo, sacola e copo somem do comércio em dois anos.', pos: [-.3, -.8], cap: 6, gr: { jovens: 6, media: 1, emp: -4, baixa: -1 }, ef: { amb: 5, infl: .05 }, ini: (r, p) => p.blocos.includes('União Europeia') || ['KEN', 'RWA', 'CAN', 'IND', 'CHL', 'NZL'].includes(p.id) },
+  rio: { c: 'Meio ambiente', n: 'Rios com direitos na Justiça', x: 'Qualquer pessoa pode processar quem suja um rio, em nome do próprio rio.', pos: [-.6, -1], cap: 8, gr: { jovens: 6, campo: -5, emp: -4, baixa: 1 }, ef: { amb: 6, sau: 1, g: -.08 }, ini: tem('NZL ECU BOL COL') },
+});
