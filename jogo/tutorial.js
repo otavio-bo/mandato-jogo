@@ -27,7 +27,7 @@ function roteiro() {
     { a: () => $('agenda'), p: abre('gab'), t: 'Seu primeiro compromisso', x: 'Seu tempo é curto: um compromisso por vez. Escolha o de hoje.', f: () => g.ag > S.dia },
     { a: () => $('pausa'), q: () => { U.vel = 2; }, t: 'Faça o tempo andar', x: 'Aperte Continuar. O relógio para sozinho sempre que algo precisar da sua decisão.', f: () => U.rodando },
     { oculto: 1, f: () => S.dia >= 25 && !S.dec.length && $('veu').hidden, q: () => { if (S.dia > 25) S.dec.push({ k: 'ev', p: 'boas_vindas', a: {}, d: S.dia }); }, livre: 1 },
-    { t: 'O país está nas suas mãos', x: voto ? `Sua eleição é em ${T.M.dataDe(g.man.fim).getFullYear()}. Cuide das promessas${con ? ', da base no Congresso' : ''} e do bolso das pessoas. O botão ? guarda a ajuda e este tutorial.` : 'Você não enfrenta eleições, mas generais, empresários e o povo podem derrubar você. O botão ? guarda a ajuda e este tutorial.', b: 'Governar', q: () => { U.rodando = false; T.topo(); } },
+    { t: 'O país está nas suas mãos', x: voto ? `Sua eleição é em ${T.M.dataDe(g.man.fim).getFullYear()}. Cuide das promessas${con ? ', da base no Congresso' : ''} e do bolso das pessoas. O menu, no alto à direita, guarda a ajuda, as opções e este tutorial.` : 'Você não enfrenta eleições, mas generais, empresários e o povo podem derrubar você. O menu, no alto à direita, guarda a ajuda, as opções e este tutorial.', b: 'Governar', q: () => { U.rodando = false; T.topo(); } },
   ];
 }
 export function comeca() { passos = roteiro(); i = -1; U.rodando = false; T.topo(); vai(0); clearInterval(espera); espera = setInterval(olha, 180); }

@@ -337,8 +337,11 @@ export function decidir(S, n) {
 
 // ---------- computador ----------
 function potAliados(S, j, i) { let s = 0; for (const k of aliados(S, j)) if (k !== i && !aliado(S, k, i)) s += Math.min(poder(S, k), fronteira(S, k, i) ? 1e12 : transporte(S, k) * S.n[k].q); return s; }
+// ajustes da partida; quem salvou antes deles continua com a dificuldade e o realismo que escolheu
+export const aj = (S, k) => S.aj?.[k] ?? (k === 'povo' || k === 'mundo' ? S.dif ?? 1 : k === 'eco' ? 1 : k === 'ritmo' ? S.real || 2 : k === 'ver' ? (S.real > 2 ? 0 : 1) : S.real === 1 ? 0 : 1);
+export const difDe = a => { const m = Math.log2(a.povo * a.mundo * a.eco) / 3; return m < -.5 ? .5 : m > .5 ? 2 : 1; };
 function iaGuerra(S, i) {
-  const p = D.p[i], T = TIPO[p.tipo]; if (S.dia < 90 || !T.guerra || inimigos(S, i).length || S.n[i].apr < 25 || rnd(S) > T.guerra * 1.5 * S.dif * (p.ag / 80)) return;
+  const p = D.p[i], T = TIPO[p.tipo]; if (S.dia < 90 || !T.guerra || inimigos(S, i).length || S.n[i].apr < 25 || rnd(S) > T.guerra * 1.5 * aj(S, 'mundo') * (p.ag / 80)) return;
   const alvo = new Set(); for (const t of S.n[i].ts) for (const v of D.m[t].viz) if (S.t[v].dono !== i) alvo.add(S.t[v].dono);
   if (p.tipo === 'Intervencionista' || p.tipo === 'Expansionista') for (let j = 0; j < D.N; j++) if (vivo(S, j) && D.mar[i] && D.mar[j] && dist(i, j) < (p.tipo === 'Expansionista' ? 2500 : 13000) && rel(S, i, j) < -25) alvo.add(j);
   const op = []; for (const j of alvo) {
@@ -348,7 +351,7 @@ function iaGuerra(S, i) {
     const terra = fronteira(S, i, j), meu = terra ? poder(S, i) * .8 : Math.min(poder(S, i) * .6, transporte(S, i) * S.n[i].q), dele = S.n[j].ts.reduce((s, t) => s + defesa(S, t), 0) + potAliados(S, j, i) * .5; if (meu / dele > 1.35) op.push([j, r - Math.min(3, meu / dele) * 5 - infa * .3]);
   }
   if (!op.length) return; op.sort((a, b) => a[1] - b[1]); const j = op[0][0]; if (j === S.eu && gancho.ameaca) return gancho.ameaca(S, i); declarar(S, i, j);
-  if (S.n[j].infa > 55) for (let k = 0; k < D.N; k++) if (k !== i && k !== S.eu && vivo(S, k) && !aliado(S, k, j) && !guerra(S, k, j) && rel(S, k, j) < -35 && D.p[k].fo > 40 && TIPO[D.p[k].tipo].guerra > 0 && rnd(S) < .35 * S.dif) { emGuerra(S, k, j, i); noticia(S, `${O(k)} ${vb(k, 'entra', 'entram')} na coalizão contra ${o(j)}.`, j === S.eu ? 'eu' : 'guerra', 1); }
+  if (S.n[j].infa > 55) for (let k = 0; k < D.N; k++) if (k !== i && k !== S.eu && vivo(S, k) && !aliado(S, k, j) && !guerra(S, k, j) && rel(S, k, j) < -35 && D.p[k].fo > 40 && TIPO[D.p[k].tipo].guerra > 0 && rnd(S) < .35 * aj(S, 'mundo')) { emGuerra(S, k, j, i); noticia(S, `${O(k)} ${vb(k, 'entra', 'entram')} na coalizão contra ${o(j)}.`, j === S.eu ? 'eu' : 'guerra', 1); }
 }
 function iaOrdens(S, i) {
   const ini = inimigos(S, i); if (!ini.length) return; const n = S.n[i], lider = S.gue.some(g => (g.a === i || g.b === i) && g.por == null);
@@ -384,7 +387,7 @@ function mes(S, i) {
   for (const t of [...n.ts]) if (t !== i && S.t[t].agit >= 100 && !S.bat[t] && n.ts.includes(t)) revolta(S, t); if (!n.ts.length) return;
   if (!(eu && S.g) && n.din < -o.pib * .9) { n.din = -o.pib * .3; n.mor -= 22; n.bon -= 3; noticia(S, `${O(i)} ${vb(i, 'dá', 'dão')} calote na dívida.`, eu ? 'eu' : 'mundo', 1); }
   if (!(eu && S.g)) n.apr = cl(n.apr + (alvoAprovacao(S, i) - n.apr) * .15, 0, 100); n.mor *= .9; n.bon *= .96; n.infa = Math.max(0, n.infa - .7);
-  const ini = inimigos(S, i); if (ini.length) n.wx = Math.min(100, n.wx + .9 * cl(.2 + Math.max(...ini.map(j => poder(S, j))) / Math.max(1, poder(S, i)) * 1.4, .25, 1) * (eu ? S.dif < .9 ? .6 : S.dif > 1.2 ? 1.25 : 1 : 1)); else n.wx = Math.max(0, n.wx - 2.5); // guerra pequena cansa pouco
+  const ini = inimigos(S, i); if (ini.length) n.wx = Math.min(100, n.wx + .9 * cl(.2 + Math.max(...ini.map(j => poder(S, j))) / Math.max(1, poder(S, i)) * 1.4, .25, 1) * (eu ? aj(S, 'povo') < .9 ? .6 : aj(S, 'povo') > 1.2 ? 1.25 : 1 : 1)); else n.wx = Math.max(0, n.wx - 2.5); // guerra pequena cansa pouco
   for (let j = i + 1; j < D.N; j++) { const k = i * D.N + j, a = S.rel[k], b = D.rel0[k], mal = Math.max(0, n.infa - 30, S.n[j].infa - 30) / 20; if (guerra(S, i, j)) continue; mudaRel(S, i, j, (a > b + 1 ? (aliado(S, i, j) ? 0 : -.5) : a < b - 1 ? .5 : 0) * (rnd(S) < .5 ? 2 : 0) - mal); }
   let ns = 0, ult = 0; if (n.infa > 60) for (let x = 0; x < 3; x++) { const j = Math.floor(rnd(S) * D.N); if (j !== i && j !== S.eu && vivo(S, j) && rel(S, i, j) < -35 && !sancao(S, i, j) && !aliado(S, i, j) && !guerra(S, i, j)) { sancionar(S, j, i, true); ns++; ult = j; } }
   else if (n.infa < 25) for (let j = 0; j < D.N; j++) if (j !== S.eu && i !== S.eu && sancao(S, i, j) && rnd(S) < .1) sancionar(S, j, i);

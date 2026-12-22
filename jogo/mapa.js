@@ -24,14 +24,14 @@ export { mistura };
 export function pinta() {
   const c = fx, S = U.S, sel = U.sel, eu = corEu(), pol = !S || U.modo === 'pol', k = vis.k; c.setTransform(R, 0, 0, R, 0, 0); c.imageSmoothingQuality = 'high';
   const g = c.createRadialGradient(W * .5, H * .42, 0, W * .5, H * .5, Math.hypot(W, H) * .62); g.addColorStop(0, '#1a7290'); g.addColorStop(.55, '#11506f'); g.addColorStop(1, '#0a2f4a'); c.fillStyle = g; c.fillRect(0, 0, W, H);
-  c.setTransform(R * k, 0, 0, R * k, R * (W / 2 - vis.x * k), R * (H / 2 - vis.y * k)); c.lineJoin = 'round'; if (arte) c.drawImage(arte.mar, 0, 0, 2000, 1040);
+  c.setTransform(R * k, 0, 0, R * k, R * (W / 2 - vis.x * k), R * (H / 2 - vis.y * k)); c.lineJoin = 'round'; const rel = arte && U.pref.mapa; if (rel) c.drawImage(arte.mar, 0, 0, 2000, 1040);
   c.strokeStyle = 'rgba(210,240,250,.075)'; c.lineWidth = 1 / k; c.beginPath(); for (const x of GRADE.x) { c.moveTo(x, -200); c.lineTo(x, 1240); } for (const y of GRADE.y) { c.moveTo(-200, y); c.lineTo(2200, y); } c.stroke();
   c.strokeStyle = 'rgba(196,240,240,.5)'; c.lineWidth = 3 / k; c.stroke(terra);
   const meus = [], outros = []; c.fillStyle = '#b3bcae'; c.fill(neutro); geo.forEach((p, i) => { if (!p.d) return; const q = cor(i); if (pol && q === eu) meus.push(p); else if (pol && !TONS.includes(q)) outros.push([p, q]); else { c.fillStyle = q; c.fill(p.d); } });
-  if (arte && pol) { c.globalAlpha = .66; c.drawImage(arte.chao, 0, 0, 2000, 1040); c.globalAlpha = 1; }
+  if (rel && pol) { c.globalAlpha = .66; c.drawImage(arte.chao, 0, 0, 2000, 1040); c.globalAlpha = 1; }
   for (const [p, q] of outros) { c.fillStyle = q; c.globalAlpha = .9; c.fill(p.d); c.globalAlpha = 1; }
   if (meus.length) { c.strokeStyle = mistura(eu, '#ffffff', .6); for (const [l, o] of [[15, .16], [9, .24], [5, .4]]) { c.globalAlpha = o; c.lineWidth = l / k; for (const p of meus) c.stroke(p.d); } c.globalAlpha = 1; c.fillStyle = eu; for (const p of meus) c.fill(p.d); }
-  if (arte) { c.globalAlpha = (pol ? 1 : .7) * cl(1.2 - k * .12, .5, 1); c.drawImage(arte.sombra, 0, 0, 2000, 1040); c.globalAlpha = 1; }
+  if (rel) { c.globalAlpha = (pol ? 1 : .7) * cl(1.2 - k * .12, .5, 1); c.drawImage(arte.sombra, 0, 0, 2000, 1040); c.globalAlpha = 1; }
   c.strokeStyle = 'rgba(42,34,30,.55)'; c.lineWidth = .9 / k; for (const p of geo) if (p.d) c.stroke(p.d);
   if (S) for (const k in S.bat) { // território disputado: listras do exército que avança
     const p = geo[k], b = S.bat[k]; if (!p.d || p.w * vis.k < 14) continue; const i = +Object.entries(b.l).sort((q, w) => w[1] - q[1])[0]?.[0], passo = 7 / vis.k, w = p.w * 1.1; if (!Number.isFinite(i)) continue; c.save(); c.clip(p.d); c.strokeStyle = i === S.eu ? corEu() : S.t[k].dono === S.eu ? corIni() : '#8a2a1e'; c.globalAlpha = .75; c.lineWidth = passo * cl(.12 + b.av / 130, .12, .85); c.beginPath(); for (let q = -w * 2; q < w * 2; q += passo) { c.moveTo(p.x + q, p.y - w); c.lineTo(p.x + q - w * .8, p.y + w); } c.stroke(); c.restore();
