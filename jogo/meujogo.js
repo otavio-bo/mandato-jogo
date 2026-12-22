@@ -1,6 +1,6 @@
 // O jogo do jeito de cada pessoa: estilos prontos, ajustes finos, aparência do governo e opções de tela.
 import * as M from './motor.js'; import * as Gente from './gente.js';
-import { U, E, CORES, SIMB, corDe } from './estado.js'; import { dob } from './paineis.js';
+import { U, E, CORES, SIMB, corDe } from './estado.js'; import { dob } from './paineis.js'; import { sobreMoeda } from './moeda.js';
 
 // ---------- dificuldade e realismo ----------
 export const AJ = {
@@ -59,8 +59,9 @@ export const PREF = {
   para: ['Aviso urgente', [[1, 'Pausa o tempo', 'O relógio para quando surge um problema grave'], [0, 'Não pausa', 'O aviso aparece, e o tempo continua']]],
   mapa: ['Mapa', [[1, 'Com relevo', 'Montanhas, desertos e florestas'], [0, 'Simples', 'Só as cores. Mais leve para celular antigo']]],
   som: ['Som', [[1, 'Ligado'], [0, 'Desligado']]],
+  moeda: ['Dinheiro em', [[0, 'Dólar', 'Fica mais fácil comparar os países'], [1, 'Moeda do país', '']]],
 };
 export function lePref() { let g = {}; try { g = JSON.parse(localStorage.getItem('mandato-pref')) || {}; if (g.som == null && localStorage.getItem('mandato-som') === '0') g.som = 0; } catch { } for (const k in PREF) if (PREF[k][1].some(q => q[0] === g[k])) U.pref[k] = g[k]; aplicaPref(); }
 export function aplicaPref() { U.som = !!U.pref.som; document.documentElement.dataset.letra = U.pref.letra; }
 export function mudaPref(k, v) { U.pref[k] = v; aplicaPref(); try { localStorage.setItem('mandato-pref', JSON.stringify(U.pref)); } catch { } }
-export const opcoes = () => Object.entries(PREF).map(([k, [n, l]]) => segmento('pref-' + k, n, l, U.pref[k])).join('');
+export const opcoes = () => Object.entries(PREF).filter(([k]) => k !== 'moeda' || U.S).map(([k, [n, l]]) => segmento('pref-' + k, n, k === 'moeda' ? [l[0], [1, 'Moeda do país', sobreMoeda(M.D.p[U.S.eu].id)]] : l, U.pref[k])).join('');

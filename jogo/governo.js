@@ -228,7 +228,7 @@ export const letra = v => v > 84 ? 'AAA' : v > 74 ? 'AA' : v > 63 ? 'A' : v > 53
 export const jurosDivida = S => cl((S.g.ind.juros - S.g.ind.infl) * .3, .3, 6) + Math.max(0, 74 - nota(S)) * .06;
 export function emitir(S, x) { const g = S.g; if (nota(S) < 17) return erro('Ninguém quer comprar a sua dívida agora.'); const v = pib(S) * x / 100; N(S).din += v; g.div += v; return certo(`Títulos vendidos: ${usd(v)} no tesouro, e a dívida cresce o mesmo valor.`); }
 export function pagar(S, x) { const g = S.g, v = Math.min(g.div, pib(S) * x / 100, N(S).din); if (v <= 0) return erro('Não há dinheiro sobrando no tesouro.'); N(S).din -= v; g.div -= v; return certo(`Dívida reduzida em ${usd(v)}.`); }
-export const usd = v => { const a = Math.abs(v), [d, u] = a >= 1e12 ? [1e12, ' tri'] : a >= 1e9 ? [1e9, ' bi'] : a >= 1e6 ? [1e6, ' mi'] : [1e3, ' mil'], q = a / d; return (v < 0 ? '−' : '') + 'US$ ' + M.num(q, q >= 100 ? 0 : 1) + u; };
+export const usd = v => { const a = Math.abs(v) * M.cambio.t, [d, u] = a >= 1e15 ? [1e15, ' quatri'] : a >= 1e12 ? [1e12, ' tri'] : a >= 1e9 ? [1e9, ' bi'] : a >= 1e6 ? [1e6, ' mi'] : [1e3, ' mil'], q = a / d; return (v < 0 ? '−' : '') + M.cambio.s + ' ' + M.num(q, q >= 100 ? 0 : 1) + u; };
 export const mandaNosJuros = S => R(S).euro ? 'O Banco Central Europeu define os juros do euro.' : S.g.leis.bc ? 'O Banco Central é autônomo e define os juros sozinho.' : '';
 
 export function mudaJuros(S, v) { if (mandaNosJuros(S)) return erro(mandaNosJuros(S)); S.g.jurAuto = 0; S.g.ind.juros = arr(cl(v, 0, 200), 2); return certo(''); }

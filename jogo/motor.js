@@ -337,6 +337,7 @@ export function decidir(S, n) {
 
 // ---------- computador ----------
 function potAliados(S, j, i) { let s = 0; for (const k of aliados(S, j)) if (k !== i && !aliado(S, k, i)) s += Math.min(poder(S, k), fronteira(S, k, i) ? 1e12 : transporte(S, k) * S.n[k].q); return s; }
+export const cambio = { s: 'US$', t: 1 }; // moeda em que o dinheiro aparece; as contas são sempre em dólar
 // ajustes da partida; quem salvou antes deles continua com a dificuldade e o realismo que escolheu
 export const aj = (S, k) => S.aj?.[k] ?? (k === 'povo' || k === 'mundo' ? S.dif ?? 1 : k === 'eco' ? 1 : k === 'ritmo' ? S.real || 2 : k === 'ver' ? (S.real > 2 ? 0 : 1) : S.real === 1 ? 0 : 1);
 export const difDe = a => { const m = Math.log2(a.povo * a.mundo * a.eco) / 3; return m < -.5 ? .5 : m > .5 ? 2 : 1; };

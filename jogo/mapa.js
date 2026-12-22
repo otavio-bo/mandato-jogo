@@ -71,7 +71,7 @@ export function acha(x, y) { let m = -1, md = 11; geo.forEach((p, i) => { if (p.
 export const foca = (i, k) => { alvo = { x: geo[i].x, y: geo[i].y, k: Math.max(kMin(), k ?? cl(Math.min(W, H) * .45 / Math.max(geo[i].w, 6), kMin(), 5)) }; };
 export const focaCasa = i => foca(i, cl(Math.min(W, H) * .32 / Math.max(geo[i].w, 14), kMin(), 6));
 export const longe = (a, b) => Math.hypot(geo[a].x - geo[b].x, geo[a].y - geo[b].y), largura = i => geo[i].w, cobre = (a, b) => { fx.setTransform(1, 0, 0, 1, 0, 0); return !!geo[a].d && fx.isPointInPath(geo[a].d, geo[b].x, geo[b].y); };
-export function focaDois(a, b) { const p = geo[a], q = geo[b]; alvo = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2, k: cl(Math.min(W, H) * .45 / Math.max(longe(a, b), 8), kMin(), 12) }; }
+export function focaDois(a, b) { ajusta(); const p = geo[a], q = geo[b]; alvo = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2, k: cl(Math.min(W, H) * .45 / Math.max(longe(a, b), 8), kMin(), 12) }; }
 export const chega = () => { if (alvo) { Object.assign(vis, alvo); alvo = null; limita(); } };
 export function zoom(f, x = W / 2, y = H / 2) { alvo = null; const [a, b] = mundo(x, y); vis.k = cl(vis.k * f, kMin(), 40); const [c, d] = mundo(x, y); vis.x += a - c; vis.y += b - d; limita(); }
 const dedos = new Map(); let arrasto = 0, pinca = 0;
@@ -80,6 +80,7 @@ cv.addEventListener('pointermove', e => { const a = dedos.get(e.pointerId); if (
 for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, e => { const tinha = dedos.delete(e.pointerId); pinca = 0; if (n === 'pointerup' && tinha && arrasto <= 5) { const i = acha(e.offsetX, e.offsetY); if (i >= 0) aoTocar(i); } });
 cv.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(-e.deltaY * .0016), e.offsetX, e.offsetY); }, { passive: false });
 cv.addEventListener('keydown', e => { const p = { ArrowLeft: [-60, 0], ArrowRight: [60, 0], ArrowUp: [0, -60], ArrowDown: [0, 60] }[e.key]; if (p) { e.preventDefault(); vis.x += p[0] / vis.k; vis.y += p[1] / vis.k; limita(); } });
-const ro = new ResizeObserver(() => { const r = $('mapa').getBoundingClientRect(); if (!r.width || !r.height) return; R = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; for (const c of [cv, fundo]) { c.width = Math.round(W * R); c.height = Math.round(H * R); } limita(); });
+function ajusta() { const r = $('mapa').getBoundingClientRect(); if (!r.width || !r.height || r.width === W && r.height === H) return; R = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; for (const c of [cv, fundo]) { c.width = Math.round(W * R); c.height = Math.round(H * R); } limita(); }
+const ro = new ResizeObserver(ajusta);
 export function iniciaMapa(m, paises, tocar) { neutro = new Path2D(m.neutro); terra = new Path2D(m.neutro + m.p.map(x => x[1]).join('')); geo = m.p.map((x, i) => ({ d: x[1] ? new Path2D(x[1]) : null, x: x[2], y: x[3], w: x[8], n: paises[i].nome })); aoTocar = tocar; ro.observe($('mapa')); requestAnimationFrame(quadro); document.fonts?.ready.then(suja); setTimeout(() => pintaRelevo(terra, Math.min(innerWidth, innerHeight) < 600 ? .75 : 1).then(a => { arte = a; sujo = true; }).catch(e => console.warn('relevo', e)), 60); }
 export function pontoDe(i) { const r = cv.getBoundingClientRect(), [x, y] = px(geo[i].x, geo[i].y); return [r.left + x, r.top + y]; }
