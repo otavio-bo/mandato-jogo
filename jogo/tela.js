@@ -28,7 +28,7 @@ function trilho() {
 }
 const chaveDe = e => !e || !$('corpo').contains(e) ? null : e.id ? '#' + CSS.escape(e.id) : e.tagName === 'SUMMARY' ? `details[data-k="${e.parentNode.dataset.k}"]>summary` : e.name ? `[name="${e.name}"][value="${e.value}"]` : e.tagName.toLowerCase() + Object.entries(e.dataset).map(([k, v]) => `[data-${k}="${CSS.escape(v)}"]`).join('');
 // partes que começam fechadas: a página vira uma lista curta, e cada parte abre com um toque
-const FECHA = new Set(['Sua vida', 'Promessas', 'Nota do governo', 'De onde vem a riqueza', 'Com quem você negocia', 'Gastos do governo', 'Impostos', 'Juros e inflação', 'Dívida pública', 'Sua rede social', 'O que cada grupo pensa', 'Regiões do país', 'Como vai o país', 'Quem comanda as tropas', 'Arsenal', 'Recrutar', 'Seus territórios', 'Guerras no mundo', 'Seu alcance no mundo', 'Ranking', 'Pesquisa do país', 'Caminhos', 'Entregues']);
+const FECHA = new Set(['Sua vida', 'Promessas', 'Nota do governo', 'De onde vem a riqueza', 'Com quem você negocia', 'Gastos do governo', 'Impostos', 'Juros e inflação', 'Dívida pública', 'Sua rede social', 'O que cada grupo pensa', 'Regiões do país', 'Como vai o país', 'Quem comanda as tropas', 'Arsenal', 'Recrutar', 'Seus territórios', 'Guerras no mundo', 'Seu alcance no mundo', 'Ranking', 'Pesquisa do país', 'Entregues']);
 function dobras() {
   for (const s of $('corpo').querySelectorAll('section')) {
     const h = s.querySelector(':scope > h3'), t = h?.textContent.trim(); if (!h || s.id === 'dica' || !(FECHA.has(t) || U.aba === 'equ')) continue; const k = 's-' + t, d = document.createElement('details'), r = P.RESUMO[t]?.(U.S) ?? (U.aba === 'equ' ? P.quemCuida(s.id.slice(2)) : '');

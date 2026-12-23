@@ -28,7 +28,7 @@ export function operacoes(j) {
 // ---------- dicas na hora certa: cada uma aparece uma vez, até a pessoa tocar em Entendi ----------
 const DICA = {
   guerra: ['exe', S => M.inimigos(S, S.eu).length > 0, 'Sua primeira guerra', 'Cada batalha aceita uma ordem sua. Na página do inimigo ficam as operações, o bloqueio naval e a paz. Olhe o cansaço de guerra: quando ele sobe, o povo cobra.'],
-  ciencia: ['obr', S => S.dia > 25 && !S.g.sci?.p, 'O laboratório está esperando', 'No fim desta página fica a pesquisa do país. Escolha um caminho: a primeira descoberta leva cerca de um ano.'],
+  ciencia: ['obr', S => S.dia > 25 && !S.g.sci?.p, 'O laboratório está esperando', 'Abra “Pesquisa do país”, logo abaixo, e escolha um tema. A primeira descoberta leva cerca de um ano.'],
   terr: ['exe', S => S.n[S.eu].ts.length > 1, 'Um território novo é só o começo', 'Toque nele na lista no fim desta página. Quem governa, as tropas e as suas decisões mudam a integração. Com 100%, ou com um referendo vencido, ele vira parte do país.'],
   armas: ['exe', S => S.dia > 20 && !M.inimigos(S, S.eu).length, 'Prepare antes de precisar', 'Aviões e navios demoram meses para chegar. Quem comanda as tropas também muda o resultado das batalhas.'],
   setores: ['eco', S => S.dia > 35, 'Cada país vive de alguma coisa', 'Mais abaixo estão os seis setores do país e os seus maiores clientes. Um incentivo no setor certo faz o país crescer, e brigar com um cliente custa caro.'],
