@@ -7,7 +7,7 @@ export const AJ = {
   povo: ['O povo', [[.5, 'Paciente', 'Perdoa erros e esquece rápido'], [1, 'Normal', 'Cobra, mas reconhece o que dá certo'], [2, 'Exigente', 'Perde a paciência rápido']]],
   mundo: ['O mundo', [[.5, 'Calmo', 'Poucas guerras e poucos ataques'], [1, 'Normal', 'Alguns vizinhos podem atacar'], [2, 'Agressivo', 'Guerras e coalizões são comuns']]],
   eco: ['A economia', [[.5, 'Folgada', 'Juros menores e crescimento mais fácil'], [1, 'Normal', 'Como os números reais do país'], [2, 'Apertada', 'Dívida mais cara e crescimento mais difícil']]],
-  ritmo: ['Decisões', [[1, 'Poucas', 'Mais tempo entre uma e outra'], [2, 'Normal', 'Uma a cada mês, mais ou menos'], [3, 'Muitas', 'A mesa sempre cheia']]],
+  ritmo: ['Decisões', [[1, 'Poucas', 'Mais tempo entre uma e outra'], [2, 'Normal', 'Uma ou duas por mês'], [3, 'Muitas', 'A mesa sempre cheia']]],
   ver: ['Efeitos das escolhas', [[1, 'Ver antes', 'As etiquetas mostram o efeito antes de decidir'], [0, 'Só depois', 'Você decide sem saber tudo, como na vida real']]],
   guerra: ['Declarar guerra', [[0, 'Você decide', 'Sem votação'], [1, 'O Congresso vota', 'Nas democracias, é preciso autorização']]],
 };

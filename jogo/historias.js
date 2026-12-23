@@ -102,7 +102,7 @@ export const terminadas = S => (S.g.arcos || []).map(a => ({ ...a, n: HIST[a.id]
 export const comecaHist = (S, id) => { S.g.arco = { id, p: 0, d: S.dia, v: 0, a: HIST[id].ini?.(S) || {} }; };
 const chama = S => { const m = CENA.hist(S), A = S.g.arco; noticia(S, `${HIST[A.id].n}: ${m.t.charAt(0).toLowerCase() + m.t.slice(1)}.`.replace(/([?!])\.$/, '$1'), 'eu', 1); S.dec.push({ k: 'hist', a: { j: A.a.j, z: A.a.z } }); };
 EXTRA.dia.push(S => {
-  const g = S.g, A = g.arco; if (S.dec.length || S.fim) return;
+  const g = S.g, A = g.arco; if (S.dec.length || S.fim || G.cedo(S)) return;
   if (A) { const some = [A.a.j, A.a.z].find(k => k != null && !vivo(S, k)); if (some != null) { if (A.p) noticia(S, `${HIST[A.id].n}: o assunto acabou, porque ${M.o(some)} ${M.vb(some, 'perdeu', 'perderam')} a independência.`, 'eu', 1); g.arco = null; g.arcd = S.dia + 60; return; } if (A.d <= S.dia) { chama(S); } return; }
   g.arcd ??= Math.max(S.dia, 95) + Math.floor(rnd(S) * 70); if (S.dia < g.arcd || g.pan || (g.el && g.man.fim - S.dia < 70)) return; g.arcd = S.dia + 25;
   const ja = (g.arcos || []).map(x => x.id), l = Object.entries(HIST).filter(([k, h]) => !ja.includes(k) && (!h.q || h.q(S))).map(([k, h]) => [k, typeof h.w === 'function' ? h.w(S) : h.w || 1]); if (!l.length) return;

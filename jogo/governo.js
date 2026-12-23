@@ -316,6 +316,8 @@ export function operar(S, k, j) {
 // ---------- guerra: pedir autorização, levar à ONU ----------
 export const realismo = S => M.aj(S, 'ritmo'); // 1 poucas decisões, 2 normal, 3 muitas
 export const folga = S => [0, 2.2, 1, .5][realismo(S)]; // de quanto em quanto tempo chega uma decisão
+// descanso entre uma decisão e outra. O que é urgente (guerra, crise, eleição) não espera
+export const cedo = S => S.dia - (S.g.ult ?? -99) < [0, 21, 14, 6][realismo(S)];
 export const podeGuerra = (S, j) => S.g.reg !== 'd' || !M.aj(S, 'guerra') || S.g.aut[j] > S.dia;
 export function pedirAval(S, j) { const g = S.g; if (M.tregua(S, S.eu, j)) return erro(`Há uma trégua em vigor por mais ${M.tregua(S, S.eu, j)} dias.`); if (g.tram.some(t => t.id === '_guerra')) return erro('Já existe um pedido de guerra em votação.'); if (g.tram.length >= 2) return erro('O Congresso já analisa dois projetos seus.'); if (g.cap < 8) return erro('Falta capital político: são precisos 8.'); g.cap -= 8; g.tram.push({ id: '_guerra', j, d: S.dia + 12, d0: S.dia, x: 0, f: 1, us: [] }); return certo('Pedido enviado ao Congresso. A votação é em 12 dias.'); }
 export function chanceONU(S, j) { let s = 0, w = 0; for (let k = 0; k < D.N; k++) if (vivo(S, k) && k !== S.eu && k !== j) { s += (M.rel(S, k, S.eu) - M.rel(S, k, j)); w++; } return cl(.3 + s / w * .02 + (S.n[j].infa - N(S).infa) * .008 + (comp(S, 'rel') - 3) * .05, .03, .9); }
@@ -370,7 +372,7 @@ export function sortear(S) { // escolhe um acontecimento possível para agora
 }
 export function dispara(S, id, a = {}) { if (!EV[id]) return; if (a.pasta && S.g.min[a.pasta]) a.mn = S.g.min[a.pasta].n; M.espera(S, 'e-' + id, EV[id].cd || 1100); S.dec.push({ k: 'ev', p: id, a, d: S.dia }); }
 export const adiavel = (S, d) => d.k === 'ev' && !EV[d.p]?.grave && !EV[d.p]?.res && S.g.mesa.length < 4 && !d.ad;
-export function adiar(S) { const d = S.dec.shift(); d.ad = 1; d.lim = S.dia + 25; S.g.mesa.push(d); }
+export function adiar(S) { const d = S.dec.shift(); S.g.ult = S.dia; d.ad = 1; d.lim = S.dia + 25; S.g.mesa.push(d); }
 export function reabrir(S, i) { const d = S.g.mesa.splice(i, 1)[0]; if (d) S.dec.unshift(d); }
 
 // ---------- eleições ----------
@@ -417,7 +419,7 @@ gancho.dia = S => {
   if (temVoto(S)) { const f = g.man.fim - S.dia; if (f === 200) { const l = !g.leis.reeleicao && g.man.n >= 2; g.el = { x: 0, riv: { n: g.op?.n || nomeNovo(P(S), () => rnd(S), [g.perfil.nome]), f: arr(((g.op?.f ?? 50) - 50) / 9 - .5 + rnd(S) * 3) } }; if (l) g.el.nomes = [0, 1, 2].map(() => nomeNovo(P(S), () => rnd(S), [g.perfil.nome, g.el.riv.n])); dispara(S, l ? 'sucessao' : 'campanha', {}); } else if (f === 70) EXTRA.debate ? EXTRA.debate(S) : dispara(S, 'debate', {}); else if (f === 25) dispara(S, 'reta_final', {}); else if (f === 0) eleger(S); }
   else if (g.man.fim === S.dia) { cobraPromessas(S, true); dispara(S, 'conselho', {}); novoMandato(S); }
   for (const f of EXTRA.dia) f(S);
-  if (S.dia === 25) dispara(S, 'boas_vindas', {}); else if (S.dia > 40 && !S.dec.length && S.dia >= g.prox) { const e = sortear(S); if (e) dispara(S, e.id, e.a); g.prox = S.dia + Math.round((26 + Math.floor(rnd(S) * 26)) * folga(S)); }
+  if (S.dia === 25) dispara(S, 'boas_vindas', {}); else if (S.dia > 40 && !S.dec.length && !cedo(S) && S.dia >= g.prox) { const e = sortear(S); if (e) dispara(S, e.id, e.a); g.prox = S.dia + Math.round((26 + Math.floor(rnd(S) * 26)) * folga(S)); }
 };
 gancho.mes = (S, o) => {
   const g = S.g, n = N(S), i = g.ind, Pt = pib(S); g.saldoA = o.saldo * 1200 / Pt; g.mun.cre += (3 - g.mun.cre) * .05 + (rnd(S) - .5) * .25; g.mun.oleo = cl(g.mun.oleo * (1 + (rnd(S) - .5) * .06) + (75 - g.mun.oleo) * .025, 25, 190);

@@ -76,7 +76,7 @@ function sorteia(S) { // uma situação que faça sentido com a equipe de hoje
   if (!op.length) return null; let x = rnd(S) * op.reduce((a, o) => a + o[0], 0); for (const [w, d] of op) if ((x -= w) <= 0) return d; return op[0][1];
 }
 EXTRA.dia.push(S => {
-  const g = S.g; if (S.dec.length || S.fim || S.dia < 60) return; const q = S.dia % 10 === 4 && cheias(S).find(k => humor(g.min[k]) < 13 && jeito(g.min[k]) !== 'leal'); if (q) return S.dec.push({ k: 'eqp', t: 'sai', p: q, n: g.min[q].n, a: {} });
+  const g = S.g; if (S.dec.length || S.fim || S.dia < 60 || G.cedo(S)) return; const q = S.dia % 10 === 4 && cheias(S).find(k => humor(g.min[k]) < 13 && jeito(g.min[k]) !== 'leal'); if (q) return S.dec.push({ k: 'eqp', t: 'sai', p: q, n: g.min[q].n, a: {} });
   g.eqd ??= S.dia + 20 + Math.floor(rnd(S) * 40); if (S.dia < g.eqd) return; const d = sorteia(S); g.eqd = S.dia + (d ? Math.round((130 + Math.floor(rnd(S) * 90)) * G.folga(S)) : 30); if (!d) return; M.espera(S, 'q-' + d.t, d.t === 'briga' ? 1 : 520); if (d.t === 'briga') M.espera(S, 'br' + d.i, 1200); S.dec.push(d);
 });
 EXTRA.mes.push(S => { const g = S.g, apr = N(S).apr; for (const k of cheias(S)) { const m = g.min[k], j = jeito(m), al = 52 + (m.l - 50) * .35 + (apr - 45) * .3 + (j === 'ideal' ? (g.ind.lib - g.ind0.lib) * .8 - (g.ind.cor - g.ind0.cor) * .6 : 0) - (j === 'ambi' ? 6 : 0); m.s = Math.round((humor(m) + (al - humor(m)) * .07) * 10) / 10; m.f = Math.round((fama(m) + (m.c * 9 + (j === 'vaid' ? 12 : j === 'ambi' ? 8 : 0) - fama(m)) * .035) * 10) / 10; } });

@@ -330,7 +330,7 @@ export function decisao(S, d) { // monta título, texto e opções de uma decis�
   return gancho.decisao?.(S, d);
 }
 export function decidir(S, n) {
-  const d = S.dec.shift(); if (!d) return; const e = S.eu;
+  const d = S.dec.shift(); if (!d) return; if (S.g) S.g.ult = S.dia; const e = S.eu;
   if (d.k === 'aliado') { const [a, b] = d.p; if (n === 0) { if (vivo(S, a) && vivo(S, b) && guerra(S, a, b)) { emGuerra(S, e, a, b); mudaRel(S, e, a, -50); mudaRel(S, e, b, 15); noticia(S, `${O(e)} ${vb(e, 'entra', 'entram')} na guerra para defender ${o(b)}.`, 'eu', 1); } } else { liga(S, e, b, ALIADO, false); mudaRel(S, e, b, -40); for (const k of aliados(S, e)) mudaRel(S, e, k, -10); } }
   else if (d.k === 'paz') { if (n === 0 && guerra(S, e, d.p)) paz(S, e, d.p); else N0(S).wx += 2; }
   else if (d.k === 'alianca') { if (n === 0) { if (!guerra(S, e, d.p) && vivo(S, d.p)) { liga(S, e, d.p, ALIADO, true); mudaRel(S, e, d.p, 12); noticia(S, `Aliança militar assinada com ${o(d.p)}.`, 'eu'); } } else mudaRel(S, e, d.p, -6); }

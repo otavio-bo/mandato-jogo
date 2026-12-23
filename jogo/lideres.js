@@ -30,8 +30,8 @@ EXTRA.mes.push(S => {
   const g = S.g, gr = grandes(S); if (S.dia < 45) return; let cena = null; for (let k = 0; k < D.N; k++) {
     if (k === S.eu || !vivo(S, k) || D.p[k].r.reg !== 'd' || diaVoto(S, k) >= 30 || S.bat[k]) continue; // com o país invadido, ninguém vota
     const fica = S.n[k].apr > 52 && rnd(S) < .45; const perto = vizinho(S, k) || M.aliado(S, S.eu, k) && gr.includes(k), alvo = perto || gr.includes(k) || M.guerra(S, S.eu, k);
-    if (alvo && !cena && !S.dec.length && !M.guerra(S, S.eu, k) && !M.falta(S, 'linter') && (perto || gr.indexOf(k) < 8)) { M.espera(S, 'linter', 500); cena = { k: 'linter', a: { j: k }, p: 38 + Math.floor(rnd(S) * 25) }; continue; }
+    if (alvo && !cena && !S.dec.length && !G.cedo(S) && !M.guerra(S, S.eu, k) && !M.falta(S, 'linter') && (perto || gr.indexOf(k) < 8)) { M.espera(S, 'linter', 500); cena = { k: 'linter', a: { j: k }, p: 38 + Math.floor(rnd(S) * 25) }; continue; }
     if (fica) { if (alvo) noticia(S, `${lider(S, k).n} vence a eleição ${em(k)} e continua no poder.`, 'mundo', perto ? 1 : 0); continue; }
-    const v = troca(S, k); if (alvo) { noticia(S, `${lider(S, k).n} vence a eleição ${em(k)}. A linha é ${combina(S, k)}.`, 'mundo', perto ? 1 : 0); if (!cena && !S.dec.length && !M.falta(S, 'lnovo') && !M.guerra(S, S.eu, k)) { M.espera(S, 'lnovo', 170); cena = { k: 'lnovo', a: { j: k }, v }; } }
+    const v = troca(S, k); if (alvo) { noticia(S, `${lider(S, k).n} vence a eleição ${em(k)}. A linha é ${combina(S, k)}.`, 'mundo', perto ? 1 : 0); if (!cena && !S.dec.length && !G.cedo(S) && !M.falta(S, 'lnovo') && !M.guerra(S, S.eu, k)) { M.espera(S, 'lnovo', 170); cena = { k: 'lnovo', a: { j: k }, v }; } }
   } if (cena) S.dec.push(cena);
 });

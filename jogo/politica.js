@@ -214,6 +214,6 @@ EXTRA.mes.push(S => {
   const g = S.g, o = oposicao(S), a = N(S).apr; g.sm ??= Math.abs(S.seed) % 1e6; const quebra = g.prom.filter(p => p.st < 0).length, alvo = 50 + (46 - a) * .9 + quebra * 4 + (g.ind.cor - g.ind0.cor) * .3; o.f = arr(cl(o.f + (alvo - o.f) * .1 + (rnd(S) - .5) * 5, 5, 95)); o.t = temas(S)[0][0];
   for (const r of G.regioes(S)) { r.m = arr(r.m * .95 + (r.gv.l < 0 ? -.35 : r.gv.l > 0 ? .1 : 0)); if (!g.el) r.x = 0; } (g.pesq ??= []).push([S.dia, arr(G.pesquisa(S))]); if (g.pesq.length > 60) g.pesq.shift();
   if (g.vit !== o.v) { o.v = g.vit; if (g.vit) { o.f = Math.min(o.f, 42); if (rnd(S) < .6) { o.n = novoNome(S, [o.n]); noticia(S, `Depois da derrota, ${o.n} assume o comando da oposição.`, 'eu', 1); } for (const r of g.rg) if (rnd(S) < .5) { r.gv = { n: novoNome(S, [r.gv.n]), l: r.m + r.i > 2 ? 1 : r.m + r.i < -2 ? -1 : 0 }; } } }
-  if (S.dec.length || S.dia < 100) return; const x = rnd(S);
+  if (S.dec.length || S.dia < 100 || G.cedo(S)) return; const x = rnd(S);
   if (x < .13 && !M.falta(S, 'opoev')) { M.espera(S, 'opoev', 150); S.dec.push({ k: 'opo', t: o.t }); } else if (x > .84 && !M.falta(S, 'regev')) { M.espera(S, 'regev', 170); const i = Math.floor(rnd(S) * g.rg.length), l = PROB.map((p, k) => [p, k]).filter(p => p[0].q(g.rg[i])); S.dec.push({ k: 'reg', r: i, p: um(S, l)[1] }); }
 });
