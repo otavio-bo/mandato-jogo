@@ -20,7 +20,7 @@
 </header>
 <main>
   <nav id="trilho" aria-label="Áreas do governo" hidden></nav>
-  <aside id="lado"><div id="corpo"><p>Carregando o mundo…</p></div></aside>
+  <aside id="lado"><div id="corpo"><p id="espera">Carregando o mundo…</p></div></aside>
   <div id="mapa"><canvas id="cv" tabindex="0" aria-label="Mapa do mundo. Use a busca para escolher um país pelo teclado."></canvas>
     <div id="modos" role="group" aria-label="O que o mapa mostra"></div>
     <div id="zoom"><button data-z="1.5" aria-label="Aproximar">+</button><button data-z="0.667" aria-label="Afastar">−</button><button data-z="0" aria-label="Ir para o meu país"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></button></div>
@@ -29,5 +29,10 @@
 </main>
 <div id="veu" hidden><div id="caixa" role="dialog" aria-modal="true" aria-labelledby="cxT" tabindex="-1"></div></div>
 <div id="guia" hidden><div id="foco"></div><div id="fala" role="dialog" aria-live="polite" aria-labelledby="gT" tabindex="-1"></div></div>
-<script type="module" src="tela.js"></script>
+<script>
+// se algum arquivo do jogo não chegar, a pessoa fica sabendo e pode tentar de novo
+function semJogo(porque) { const c = document.getElementById('corpo'); c.innerHTML = '<section class="falha"><h2>O jogo não carregou</h2><p>' + porque + '</p><button class="p">Tentar de novo</button></section>'; c.querySelector('button').onclick = () => location.reload(); }
+setTimeout(() => { if (document.getElementById('espera')) semJogo('A internet está lenta. O jogo ainda está tentando, mas você pode recomeçar.'); }, 20000);
+</script>
+<script type="module" src="tela.js" onerror="semJogo('Um arquivo não chegou. Confira a sua internet.')"></script>
 </body></html>

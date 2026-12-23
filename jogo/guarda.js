@@ -2,7 +2,7 @@
 import * as M from './motor.js'; import * as G from './governo.js'; import { ceu, base0 } from './guerra.js'; import { epoca } from './epilogo.js';
 const { D } = M, mem = {};
 const le = (k, p) => { try { const v = localStorage.getItem(k); return v == null ? mem[k] ?? p : JSON.parse(v); } catch { return mem[k] ?? p; } }, poe = (k, v) => { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch { } };
-export const VAGAS = ['mandato-1', 'mandato-2', 'mandato-3'], salva = (k, S) => { try { localStorage.setItem(k, JSON.stringify(S)); } catch { } }, apaga = k => { try { localStorage.removeItem(k); } catch { } }, lePartida = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } };
+export const VAGAS = ['mandato-1', 'mandato-2', 'mandato-3'], salva = (k, S) => { try { localStorage.setItem(k, JSON.stringify(S)); return true; } catch { return false; } }, apaga = k => { try { localStorage.removeItem(k); } catch { } }, lePartida = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } };
 
 const vit = S => S.g.vit || 0, g = S => S.g, n = S => S.n[S.eu], anos = S => S.dia / 365, emPaz = S => !S.gue.some(w => w.a === S.eu || w.b === S.eu);
 const terminou = S => (g(S).arcos || []).filter(a => (a.log || []).length > 1).length;
