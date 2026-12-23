@@ -10,7 +10,7 @@ let W = 0, H = 0, R = 1, sujo = true, alvo = null; const vis = { x: 760, y: 560,
 const px = (x, y) => [(x - vis.x) * vis.k + W / 2, (y - vis.y) * vis.k + H / 2], mundo = (x, y) => [(x - W / 2) / vis.k + vis.x, (y - H / 2) / vis.k + vis.y], kMin = () => Math.max(W / 2000, H / 1300) * .98;
 export const suja = () => { sujo = true; }, altura = () => H;
 function limita() { vis.k = cl(vis.k, kMin(), 40); const mw = W / 2 / vis.k, mh = H / 2 / vis.k; vis.x = mw >= 1000 ? 1000 : cl(vis.x, mw - 60, 2060 - mw); vis.y = mh >= 520 ? 500 : cl(vis.y, mh - 40, 1060 - mh); sujo = true; }
-const TONS = ['#ead9a2', '#c6dca0', '#f0bf90', '#aed3bd', '#ebe4cf', '#d7b78f', '#d6df8e', '#f3d3b0'], rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), mistura = (a, b, f) => '#' + rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * f).toString(16).padStart(2, '0')).join('');
+const TONS = ['#ddd4b8', '#cbd5b8', '#dfcab2', '#c1d1c5', '#e2ddd0', '#d1c1aa', '#d3d6b4', '#e2d2bd'], rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), mistura = (a, b, f) => '#' + rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * f).toString(16).padStart(2, '0')).join('');
 export const corEu = () => corDe(U.S ? U.S.g.perfil : U.novo), corAli = () => mistura(corEu(), '#ffffff', .52), corIni = () => ['vermelho', 'vinho', 'laranja'].includes((U.S ? U.S.g.perfil : U.novo)?.cor) ? '#26211f' : '#cf3a2c';
 const escura = h => { const [r, g, b] = rgb(h); return r * .3 + g * .59 + b * .11 < 125; };
 function cor(t) {
@@ -23,29 +23,29 @@ function cor(t) {
 export { mistura };
 export function pinta() {
   const c = fx, S = U.S, sel = U.sel, eu = corEu(), pol = !S || U.modo === 'pol', k = vis.k; c.setTransform(R, 0, 0, R, 0, 0); c.imageSmoothingQuality = 'high';
-  const g = c.createRadialGradient(W * .5, H * .42, 0, W * .5, H * .5, Math.hypot(W, H) * .62); g.addColorStop(0, '#1a7290'); g.addColorStop(.55, '#11506f'); g.addColorStop(1, '#0a2f4a'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#24506a'; c.fillRect(0, 0, W, H);
   c.setTransform(R * k, 0, 0, R * k, R * (W / 2 - vis.x * k), R * (H / 2 - vis.y * k)); c.lineJoin = 'round'; const rel = arte && U.pref.mapa; if (rel) c.drawImage(arte.mar, 0, 0, 2000, 1040);
-  c.strokeStyle = 'rgba(210,240,250,.075)'; c.lineWidth = 1 / k; c.beginPath(); for (const x of GRADE.x) { c.moveTo(x, -200); c.lineTo(x, 1240); } for (const y of GRADE.y) { c.moveTo(-200, y); c.lineTo(2200, y); } c.stroke();
-  c.strokeStyle = 'rgba(196,240,240,.5)'; c.lineWidth = 3 / k; c.stroke(terra);
+  c.strokeStyle = 'rgba(210,235,245,.05)'; c.lineWidth = 1 / k; c.beginPath(); for (const x of GRADE.x) { c.moveTo(x, -200); c.lineTo(x, 1240); } for (const y of GRADE.y) { c.moveTo(-200, y); c.lineTo(2200, y); } c.stroke();
+  c.strokeStyle = 'rgba(200,226,234,.28)'; c.lineWidth = 2.4 / k; c.stroke(terra);
   const meus = [], outros = []; c.fillStyle = '#b3bcae'; c.fill(neutro); geo.forEach((p, i) => { if (!p.d) return; const q = cor(i); if (pol && q === eu) meus.push(p); else if (pol && !TONS.includes(q)) outros.push([p, q]); else { c.fillStyle = q; c.fill(p.d); } });
-  if (rel && pol) { c.globalAlpha = .66; c.drawImage(arte.chao, 0, 0, 2000, 1040); c.globalAlpha = 1; }
+  if (rel && pol) { c.globalAlpha = .42; c.drawImage(arte.chao, 0, 0, 2000, 1040); c.globalAlpha = 1; }
   for (const [p, q] of outros) { c.fillStyle = q; c.globalAlpha = .9; c.fill(p.d); c.globalAlpha = 1; }
-  if (meus.length) { c.strokeStyle = mistura(eu, '#ffffff', .6); for (const [l, o] of [[15, .16], [9, .24], [5, .4]]) { c.globalAlpha = o; c.lineWidth = l / k; for (const p of meus) c.stroke(p.d); } c.globalAlpha = 1; c.fillStyle = eu; for (const p of meus) c.fill(p.d); }
-  if (rel) { c.globalAlpha = (pol ? 1 : .7) * cl(1.2 - k * .12, .5, 1); c.drawImage(arte.sombra, 0, 0, 2000, 1040); c.globalAlpha = 1; }
-  c.strokeStyle = 'rgba(42,34,30,.55)'; c.lineWidth = .9 / k; for (const p of geo) if (p.d) c.stroke(p.d);
+  c.fillStyle = mistura(eu, '#46596a', .24); for (const p of meus) c.fill(p.d);
+  if (rel) { c.globalAlpha = (pol ? .34 : .2) * cl(1.2 - k * .12, .5, 1); c.drawImage(arte.sombra, 0, 0, 2000, 1040); c.globalAlpha = 1; }
+  c.strokeStyle = 'rgba(52,50,44,.5)'; c.lineWidth = .8 / k; for (const p of geo) if (p.d) c.stroke(p.d);
   if (S) for (const k in S.bat) { // território disputado: listras do exército que avança
     const p = geo[k], b = S.bat[k]; if (!p.d || p.w * vis.k < 14) continue; const i = +Object.entries(b.l).sort((q, w) => w[1] - q[1])[0]?.[0], passo = 7 / vis.k, w = p.w * 1.1; if (!Number.isFinite(i)) continue; c.save(); c.clip(p.d); c.strokeStyle = i === S.eu ? corEu() : S.t[k].dono === S.eu ? corIni() : '#8a2a1e'; c.globalAlpha = .75; c.lineWidth = passo * cl(.12 + b.av / 130, .12, .85); c.beginPath(); for (let q = -w * 2; q < w * 2; q += passo) { c.moveTo(p.x + q, p.y - w); c.lineTo(p.x + q - w * .8, p.y + w); } c.stroke(); c.restore();
   }
-  if (S) { c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 1.6 / vis.k; for (const t of S.n[S.eu].ts) if (geo[t].d) c.stroke(geo[t].d); } if (geo[sel]?.d) { c.strokeStyle = 'rgba(12,22,28,.55)'; c.lineWidth = 6 / vis.k; c.stroke(geo[sel].d); c.strokeStyle = '#fff'; c.lineWidth = 2.6 / vis.k; c.stroke(geo[sel].d); }
+  if (S) { c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 1.6 / vis.k; for (const t of S.n[S.eu].ts) if (geo[t].d) c.stroke(geo[t].d); } if (geo[sel]?.d) { c.strokeStyle = 'rgba(12,22,28,.45)'; c.lineWidth = 4 / vis.k; c.stroke(geo[sel].d); c.strokeStyle = '#fff'; c.lineWidth = 2 / vis.k; c.stroke(geo[sel].d); }
   c.setTransform(R, 0, 0, R, 0, 0); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(206,238,246,.62)'; if (vis.k > .42) for (const [n, x, y, so] of MARES) { if (so && vis.k < 1.6) continue; const [a, b] = px(x, y), t = cl(15 * vis.k, 11, 24); c.font = `italic 500 ${t}px "Libre Franklin",sans-serif`; const [p, q] = n.split(' '); c.fillText(p, a, b - t * .62); c.fillText(q, a, b + t * .62); }
   const caixas = [], livre = (x, y, w, h) => { if (x + w < 0 || y + h < 0 || x > W || y > H) return false; for (const b of caixas) if (x < b[0] + b[2] && x + w > b[0] && y < b[1] + b[3] && y + h > b[1]) return false; caixas.push([x, y, w, h]); return true; };
   const peso = i => (i === sel ? 1e9 : 0) + (S && S.t[i].dono === S.eu ? 1e8 : 0) + (S && M.guerra(S, S.eu, S.t[i].dono) ? 1e7 : 0) + geo[i].w * 1e3 + (S ? S.t[i].g / 100 : 0);
   for (const i of geo.map((_, i) => i).sort((a, b) => peso(b) - peso(a))) {
-    const p = geo[i], [x, y] = px(p.x, p.y), larg = p.w * vis.k, meu = S && S.t[i].dono === S.eu, chave = i === sel || meu, k = cor(i);
+    const p = geo[i], [x, y] = px(p.x, p.y), larg = p.w * vis.k, meu = S && S.t[i].dono === S.eu, chave = i === sel || meu || !!S && M.guerra(S, S.eu, S.t[i].dono), k = cor(i);
     if (larg < 5) { c.fillStyle = k; c.strokeStyle = i === sel ? '#fff' : 'rgba(20,35,35,.7)'; c.lineWidth = i === sel ? 2 : 1; c.beginPath(); c.arc(x, y, i === sel ? 5 : 3, 0, 7); c.fill(); c.stroke(); }
     if (larg < 26 && !chave) continue; const tam = cl(larg / 9, 11, 19); c.font = `600 ${tam}px "Libre Franklin",sans-serif`; const tw = c.measureText(p.n).width, cabe = tw < larg * .95, mostra = S && !['ric', 'com'].includes(U.modo), n = mostra ? big(S.t[i].g) : ''; c.font = '700 12px "Libre Franklin",sans-serif'; const nw = c.measureText(n).width + 12;
-    if (cabe && livre(x - tw / 2, y - tam * .6 - (mostra ? 9 : 0), tw, tam * 1.1)) { c.font = `600 ${tam}px "Libre Franklin",sans-serif`; const esc = escura(k); c.lineWidth = 3; c.strokeStyle = esc ? 'rgba(10,20,28,.42)' : 'rgba(255,252,240,.62)'; c.strokeText(p.n, x, y - (mostra ? 9 : 0)); c.fillStyle = esc ? '#fff' : '#1d2422'; c.fillText(p.n, x, y - (mostra ? 9 : 0)); } else if (!mostra || (!chave && larg < 34)) continue;
-    if (mostra && (S.t[i].g > 0 || chave) && livre(x - nw / 2, y + 3, nw, 17)) { c.fillStyle = meu ? '#fff' : 'rgba(17,28,34,.84)'; c.beginPath(); c.roundRect(x - nw / 2, y + 3, nw, 17, 8.5); c.fill(); c.font = '700 12px "Libre Franklin",sans-serif'; c.fillStyle = meu ? corEu() : '#fff'; c.fillText(n, x, y + 12); }
+    if (cabe && livre(x - tw / 2, y - tam * .6 - (mostra ? 9 : 0), tw, tam * 1.1)) { c.font = `600 ${tam}px "Libre Franklin",sans-serif`; const esc = escura(k); c.lineWidth = 3; c.strokeStyle = esc ? 'rgba(10,20,28,.42)' : 'rgba(255,252,240,.62)'; c.strokeText(p.n, x, y - (mostra ? 9 : 0)); c.fillStyle = esc ? '#fff' : '#1d2422'; c.fillText(p.n, x, y - (mostra ? 9 : 0)); } else if (!mostra || !chave) continue;
+    if (mostra && (S.t[i].g > 0 || chave) && livre(x - nw / 2, y + 3, nw, 17)) { if (!chave) { const esc = escura(k); c.font = '600 12px "Libre Franklin",sans-serif'; c.lineWidth = 3; c.strokeStyle = esc ? 'rgba(10,20,28,.5)' : 'rgba(250,247,236,.92)'; c.strokeText(n, x, y + 11); c.fillStyle = esc ? '#fff' : '#232c2a'; c.fillText(n, x, y + 11); continue; } c.fillStyle = meu ? '#fff' : 'rgba(17,28,34,.84)'; c.beginPath(); c.roundRect(x - nw / 2, y + 3, nw, 17, 8.5); c.fill(); c.font = '700 12px "Libre Franklin",sans-serif'; c.fillStyle = meu ? corEu() : '#fff'; c.fillText(n, x, y + 12); }
   } sujo = false;
 }
 function tropas(t) {
@@ -55,7 +55,7 @@ function tropas(t) {
     cx.beginPath(); cx.moveTo(ax, ay); cx.quadraticCurveTo(mx, my, bx, by); if (meu || contra) { cx.strokeStyle = 'rgba(255,255,255,.8)'; cx.lineWidth = 5.5; cx.stroke(); } cx.strokeStyle = c; cx.lineWidth = meu || contra ? 3 : 1.3; cx.setLineDash([8, 5]); cx.stroke(); cx.setLineDash([]); const x = (1 - f) ** 2 * ax + 2 * (1 - f) * f * mx + f * f * bx, y = (1 - f) ** 2 * ay + 2 * (1 - f) * f * my + f * f * by, n = big(m.n); cx.font = '700 12px "Libre Franklin",sans-serif'; const w = cx.measureText(n).width + 14, aperto = !meu && !contra && (Math.hypot(bx - ax, by - ay) < 60 || postos.some(p => Math.abs(p[0] - x) < (p[2] + w) / 2 && Math.abs(p[1] - y) < 21));
     cx.fillStyle = c; cx.strokeStyle = '#fff'; cx.lineWidth = 1.5; cx.beginPath(); if (aperto) { cx.arc(x, y, 4, 0, 7); cx.fill(); cx.stroke(); continue; } postos.push([x, y, w]); cx.roundRect(x - w / 2, y - 10, w, 20, 4); cx.fill(); cx.stroke(); cx.fillStyle = '#fff'; cx.fillText(n, x, y + 1);
   }
-  for (const k in S.bat) { const b = S.bat[k], [x, y0] = px(geo[k].x, geo[k].y), y = y0 - 34, r = 12 + (calmo ? 0 : Math.sin(t / 260) * 2); cx.lineWidth = 5; cx.strokeStyle = 'rgba(255,255,255,.9)'; cx.beginPath(); cx.arc(x, y - 1, r, 0, 7); cx.stroke(); cx.strokeStyle = '#c1271b'; cx.beginPath(); cx.arc(x, y - 1, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(.02, b.av / 100)); cx.stroke(); }
+  for (const k in S.bat) { const b = S.bat[k], [x, y0] = px(geo[k].x, geo[k].y), y = y0 - 34, r = 12; cx.lineWidth = 5; cx.strokeStyle = 'rgba(255,255,255,.9)'; cx.beginPath(); cx.arc(x, y - 1, r, 0, 7); cx.stroke(); cx.strokeStyle = '#c1271b'; cx.beginPath(); cx.arc(x, y - 1, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(.02, b.av / 100)); cx.stroke(); }
 }
 function comercio(t) { // navios indo e vindo entre você e os maiores parceiros
   const S = U.S, casa = S.t[S.eu].dono === S.eu ? S.eu : S.n[S.eu].ts[0]; if (casa == null) return; cx.setTransform(R, 0, 0, R, 0, 0); cx.textAlign = 'center'; cx.textBaseline = 'middle'; const [ax, ay] = px(geo[casa].x, geo[casa].y), rot = [];

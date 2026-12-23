@@ -49,8 +49,7 @@ export async function pintaRelevo(terra, F = 1) {
     } await folga();
   }
   const a = tela(W, H), b = tela(W, H); a.getContext('2d').putImageData(chao, 0, 0); b.getContext('2d').putImageData(luz, 0, 0); await respira();
-  // mar: metade do tamanho basta, porque é tudo suave
-  const M = tela(1000, 520), y = M.getContext('2d'), fundo = y.createImageData(1000, 520), Q = fundo.data; for (let j = 0; j < 520; j++) { for (let i = 0; i < 1000; i++) { const n = soma(i / 46 + 9, j / 46, 4) - .47, k = (j * 1000 + i) * 4, borda = Math.min(1, i / 60, (999 - i) / 60, j / 40, (519 - j) / 40); if (n > 0) { Q[k] = 80; Q[k + 1] = 178; Q[k + 2] = 196; Q[k + 3] = n * 120 * borda; } else { Q[k] = 2; Q[k + 1] = 18; Q[k + 2] = 44; Q[k + 3] = -n * 230 * borda; } } await folga(); }
-  y.putImageData(fundo, 0, 0); y.setTransform(.5, 0, 0, .5, 0, 0); y.lineJoin = 'round'; for (const [l, o] of [[46, .05], [34, .06], [24, .08], [15, .1], [8, .14], [4, .2]]) { y.strokeStyle = `rgba(118,214,214,${o})`; y.lineWidth = l; y.stroke(terra); } y.translate(2.5, 4); y.fillStyle = 'rgba(2,20,36,.5)'; y.fill(terra);
+  // mar: metade do tamanho basta, porque é só a faixa rasa junto da costa
+  const M = tela(1000, 520), y = M.getContext('2d'); y.setTransform(.5, 0, 0, .5, 0, 0); y.lineJoin = 'round'; for (const [l, o] of [[14, .06], [7, .08]]) { y.strokeStyle = `rgba(150,200,214,${o})`; y.lineWidth = l; y.stroke(terra); } 
   return { chao: a, sombra: b, mar: M };
 }
