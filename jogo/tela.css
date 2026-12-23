@@ -131,3 +131,5 @@ main,.fechado main,.inicio main{grid-template-columns:minmax(0,1fr);grid-templat
 .obj button.link{padding-left:0}
 @media(max-width:380px){#kpis button{padding:0 2px}#kpis b{font-size:16.5px;line-height:1.3}#kpis span{letter-spacing:-.01em}}
 .pesou{background:#fbeeec;border-left:4px solid #b3241a;border-radius:0 10px 10px 0;padding:10px 14px}
+.duelo{height:14px;border-radius:7px;overflow:hidden;background:#b3382c;margin-top:4px}.duelo i{display:block;height:100%;background:linear-gradient(90deg,var(--eu2),var(--eu1));border-right:2px solid #fff}
+.dlg{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;margin:5px 0 8px}.dlg span+span{text-align:right}

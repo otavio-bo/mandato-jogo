@@ -169,12 +169,14 @@ export function sancionar(S, i, j, quieto) {
 }
 export const influencia = (S, i, j) => S.inf[i * D.N + j] || 0;
 export const custoInfluencia = (S, i, j) => Math.max(2e7, pibDe(S, j) * .03 * (1 + influencia(S, i, j) / 50));
+export const ganhoInfluencia = (S, i, j) => Math.max(2, Math.round(7 * TIPO[D.p[j].tipo].inf * (1 + rel(S, i, j) / 150) * (S.n[j].apr < 35 ? 1.4 : 1)));
+export function faltaInfluencia(S, i, j) { const g = ganhoInfluencia(S, i, j); let v = influencia(S, i, j), n = 0, c = 0; for (; v < 100; v += g, n++) c += Math.max(2e7, pibDe(S, j) * .03 * (1 + v / 50)); return { n, c }; } // quantos investimentos e quanto dinheiro até 100%
 export function podeComprar(S, i, j) {
-  if (ogivas(S, j)) return 'Potência nuclear não se vende.'; if (guerra(S, i, j)) return 'Vocês estão em guerra.'; if (D.reg[i] !== D.reg[j] && !fronteira(S, i, j)) return 'Só funciona com países da sua região ou da sua fronteira.'; if (rel(S, i, j) < -10) return 'A relação precisa ser de pelo menos -10.'; if (pibDe(S, i) < pibDe(S, j) * 2) return 'Sua economia precisa ser o dobro da deles.'; return '';
+  if (ogivas(S, j)) return 'Potência nuclear não se vende.'; if (guerra(S, i, j)) return 'Vocês estão em guerra.'; if (D.reg[i] !== D.reg[j] && !fronteira(S, i, j)) return 'Só funciona com países da sua região ou da sua fronteira.'; if (rel(S, i, j) < -10) return 'A relação precisa ser de pelo menos −10.'; if (pibDe(S, i) < pibDe(S, j) * 2) return 'Sua economia precisa ser o dobro da deles.'; return '';
 }
 export function comprar(S, i, j) {
   const e = podeComprar(S, i, j); if (e) return erro(e); const k = `i${i}-${j}`, c = custoInfluencia(S, i, j), n = S.n[i]; if (falta(S, k)) return erro(`Espere ${falta(S, k)} dias para investir de novo.`); if (n.din < c) return erro('Falta dinheiro no tesouro.');
-  espera(S, k, 15); n.din -= c; const g = Math.max(2, Math.round(7 * TIPO[D.p[j].tipo].inf * (1 + rel(S, i, j) / 150) * (S.n[j].apr < 35 ? 1.4 : 1))), v = Math.min(100, influencia(S, i, j) + g); S.inf[i * D.N + j] = v; mudaRel(S, i, j, 1);
+  espera(S, k, 15); n.din -= c; const g = ganhoInfluencia(S, i, j), v = Math.min(100, influencia(S, i, j) + g); S.inf[i * D.N + j] = v; mudaRel(S, i, j, 1);
   return certo(v >= 100 ? `Influência completa: ${o(j)} ${vb(j, 'aceita', 'aceitam')} se unir a você.` : `Influência sobre ${o(j)}: ${v}%.`);
 }
 export function anexar(S, i, j) {

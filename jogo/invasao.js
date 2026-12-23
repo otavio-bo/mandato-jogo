@@ -3,12 +3,14 @@
 import * as M from './motor.js'; import * as G from './governo.js'; import { general } from './guerra.js'; import { lider } from './politica.js'; import { abrirMesa } from './paz.js'; import './economia.js';
 const { D, rnd, noticia, O, o: o_, de, em } = M, { CENA, EXTRA } = G, N = S => S.n[S.eu], cl = (x, a = 0, b = 100) => Math.max(a, Math.min(b, x)), nf = x => Math.round(x).toLocaleString('pt-BR');
 const ETAPA = [[20, 'fronteira', 'muro'], [50, 'cidade', 'metro'], [80, 'capital', 'fuga']]; // avanço, cena de quem ataca, cena de quem se defende
+// quem é muito mais forte perde pouco. Com forças parecidas, a perda é a cheia
+const peso = (S, k) => { const b = S.bat[k]; return b ? cl((S.t[k].dono === S.eu ? b.r : 1 / Math.max(.01, b.r)) * 1.3, .06, 1) : 1; };
 const luta = (S, k, x) => { // o que a ordem muda na batalha: avanço, sua perda em %, perda deles em %, civis
-  const b = S.bat[k], T = S.t[k], e = S.eu, at = T.dono !== e; if (!b) return; if (x.av) b.av = cl(b.av + x.av, 0, 99); const meu = x.meu || 0, seu = x.seu || 0, tira = (i, f) => { const q = b.l[i] * f; b.l[i] = Math.max(20, Math.round(b.l[i] - q)); return q; };
+  const b = S.bat[k], T = S.t[k], e = S.eu, at = T.dono !== e; if (!b) return; if (x.av) b.av = cl(b.av + x.av, 0, 99); const meu = (x.meu || 0) * peso(S, k), seu = x.seu || 0, tira = (i, f) => { const q = b.l[i] * f; b.l[i] = Math.max(20, Math.round(b.l[i] - q)); return q; };
   let m = 0, s = 0; if (at) { if (b.l[e]) m = tira(e, meu); s = T.g * seu; T.g = Math.max(0, Math.round(T.g - s)); S.n[T.dono].baixas += s; b.pd += s; b.pa += m; } else { m = T.g * meu; T.g = Math.max(0, Math.round(T.g - m)); b.pd += m; for (const i of Object.keys(b.l)) { const q = tira(+i, seu); S.n[i].baixas += q; b.pa += q; } }
   N(S).baixas += m; if (x.civ) S.g.civ = (S.g.civ || 0) + x.civ;
 };
-const op = (S, k, t, x, ef = {}, obs = '') => { const fn = ef.fn, l = [obs, x.av && `Avanço ${x.av > 0 ? '+' : '−'}${Math.abs(x.av)}`, x.meu && `você perde ${nf(x.meu * 100)}% das tropas de lá`].filter(Boolean); return [t, { ...ef, fn: (c, F) => { luta(S, k, x); return fn?.(c, F); } }, l.map((s, i) => i ? s : s[0].toUpperCase() + s.slice(1)).join(', ')]; };
+const op = (S, k, t, x, ef = {}, obs = '') => { const fn = ef.fn, pm = (x.meu || 0) * peso(S, k) * 100, l = [obs, x.av && `Avanço ${x.av > 0 ? '+' : '−'}${Math.abs(x.av)}`, x.meu && (pm < 1 ? 'poucas baixas suas' : `você perde ${nf(pm)}% das tropas de lá`)].filter(Boolean); return [t, { ...ef, fn: (c, F) => { luta(S, k, x); return fn?.(c, F); } }, l.map((s, i) => i ? s : s[0].toUpperCase() + s.slice(1)).join(', ')]; };
 const cara = (S, k, a, b) => rnd(S) < a ? b[0]() : b[1]();
 const CASO = {
   fronteira: (S, k, j) => ({ t: 'A fronteira ficou para trás', x: `Suas tropas passaram pelos postos vazios ${de(k)}. Numa mesa, o café ainda estava quente. A estrada se divide em duas, e ${general(S).n} espera a ordem.`, m: 'def', rec: 2, o: [
