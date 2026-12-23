@@ -108,7 +108,7 @@ CENA.deb = (S, d) => {
 };
 EXTRA.apura = S => { if (S.g.res.rg?.length > 1) S.dec.push({ k: 'apu', p: 1 }); };
 CENA.apu = (S, d) => { // noite da eleição, região por região
-  const r = S.g.res, n = r.rg.length, l = r.rg.slice(0, d.p), pc = l.reduce((a, x) => a + x.p, 0), v = l.reduce((a, x) => a + x.p * x.v, 0) / pc, pv = d.p >= n; return { cena: 'Noite da eleição', placar: [[r.eu, n1(v) + '%'], [r.riv, n1(100 - v) + '%']], t: `${Math.round(pc * 100)}% dos votos contados`, x: v >= 50 ? 'Você está na frente.' : `${r.riv} está na frente.`, tab: l.map(x => [x.n, n1(x.v) + '%', x.v >= 50 ? 'pos' : 'neg']), o: [[pv ? 'Ver o resultado final' : 'Esperar a próxima região', { fn: c => { if (!pv) segue(c.S, { ...d, p: d.p + 1 }); } }]] };
+  const r = S.g.res, n = r.rg.length, l = r.rg.slice(0, d.p), pc = l.reduce((a, x) => a + x.p, 0), v = l.reduce((a, x) => a + x.p * x.v, 0) / pc, pv = d.p >= n; return { cena: 'Noite da eleição', placar: [[r.eu, n1(v) + '%'], [r.riv, n1(100 - v) + '%']], t: `${Math.round(pc * 100)}% dos votos contados`, x: v >= 50 ? 'Você está na frente.' : `${r.riv} está na frente.`, tab: l.map(x => [x.n, n1(x.v) + '%', x.v >= 50 ? 'pos' : 'neg']), o: [[pv ? 'Ver o resultado final' : 'Esperar a próxima região', { fn: c => { if (!pv) segue(c.S, { ...d, p: d.p + 1 }); } }], ...(pv ? [] : [['Ir direto ao resultado', {}]])] };
 };
 
 // ---------- regiões ----------
@@ -124,7 +124,7 @@ CENA.reg = (S, d) => { const r = G.regioes(S)[d.r], p = PROB[d.p], m = v => c =>
 
 // ---------- líderes de outros países ----------
 const sorteFixa = n => { let t = (n * 2654435761) | 0; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-const JEITO = { vaidade: { x: 'Adora ser o centro das atenções', bom: 'elogio', ruim: 'duro' }, pressa: { x: 'Odeia perder tempo', bom: 'direto', ruim: 'humor' }, negocio: { x: 'Só pensa em negócios', bom: 'troca', ruim: 'elogio' }, cautela: { x: 'Desconfia de todo mundo', bom: 'ouvir', ruim: 'direto' }, alegria: { x: 'Conhecido pelo bom humor', bom: 'humor', ruim: 'duro' }, dureza: { x: 'Só respeita quem é firme', bom: 'duro', ruim: 'ouvir' } };
+const JEITO = { vaidade: { x: 'Adora ser o centro das atenções', bom: 'elogio', ruim: 'duro' }, pressa: { x: 'Odeia perder tempo', bom: 'direto', ruim: 'humor' }, negocio: { x: 'Só pensa em negócios', bom: 'troca', ruim: 'elogio' }, cautela: { x: 'Desconfia de todo mundo', bom: 'ouvir', ruim: 'direto' }, alegria: { x: 'Faz piada de tudo', bom: 'humor', ruim: 'duro' }, dureza: { x: 'Só respeita quem é firme', bom: 'duro', ruim: 'ouvir' } };
 const TOM = { elogio: 'Elogiar o país e a liderança', direto: 'Ir direto ao assunto', troca: 'Oferecer algo em troca', ouvir: 'Ouvir com paciência primeiro', humor: 'Quebrar o gelo com uma piada', duro: 'Falar com firmeza' };
 export function lider(S, i) { // o mesmo enquanto o governo de lá não mudar
   const sm = S.g?.sm ?? 7, q = S.g?.tr?.[i] || 0; let k = sm % 1e6 + i * 131 + q * 7919; const r = () => sorteFixa(k += 97), ks = Object.keys(JEITO); return { n: nomeNovo(D.p[i], r, S.g ? [S.g.perfil.nome] : []), j: ks[Math.floor(r() * ks.length)], c: D.p[i].r.cargo };

@@ -1,7 +1,7 @@
 // Painéis da guerra: comando, arsenal, economia de guerra, ordens de batalha e operações.
 import * as M from './motor.js'; import * as G from './governo.js'; import * as W from './guerra.js';
-import { U, E, nf, usd, pc, barra } from './estado.js'; import { bt, dob } from './paineis.js'; import { pessoa } from './gente.js';
-const HAB = ['', 'Inexperiente', 'Comum', 'Competente', 'Muito bom', 'Brilhante'];
+import { U, E, nf, usd, pc, barra } from './estado.js'; import { bt, dob } from './paineis.js'; import { pessoa } from './gente.js'; import { jaViu, viu } from './guarda.js';
+const HAB = ['', 'Inexperiente', 'Comum', 'Competente', 'Muito competente', 'Brilhante'];
 
 export function comando() {
   const S = U.S, g = W.general(S), e = W.ESTILO[g.e], f = M.falta(S, 'gen');
@@ -25,7 +25,7 @@ export function operacoes(j) {
   return `<section id="operg"><h3>Operações de guerra</h3><div class="rol"><table class="comp"><thead><tr><th scope="col">Arsenal</th><th scope="col">Você</th><th scope="col">Eles</th></tr></thead><tbody>${Object.entries(W.ARMA).map(([k, x]) => `<tr><th scope="row">${x.n}</th><td>${nf(Math.round(a[k]))}</td><td>${nf(b[k])}</td></tr>`).join('')}</tbody></table></div><div class="ind"><span>Céu sob controle</span>${barra(c, 100, c < 40 ? 'r' : '')}<b>${nf(c)}%</b><em></em></div><div class="grade">${Object.entries(W.OPG).map(([k, o]) => { const f = M.falta(S, `og${k}${j}`), n = W.podeOp(S, k); return bt('opg', o.n, { x: n || (f ? `De novo em ${f} dias` : `${o.x}. Chance: ${nf(o.p(S, j) * 100)}%`), off: !!n || f > 0, d: `data-k="${k}"` }); }).join('')}${bt('bloq', blo ? 'Encerrar o bloqueio' : 'Bloqueio naval', { x: blo ? 'Os portos deles estão fechados' : nao || 'Fecha os portos deles e corta reforços pelo mar', off: !blo && !!nao })}</div></section>`;
 }
 
-// ---------- dicas na hora certa: cada uma aparece uma vez, até a pessoa tocar em Entendi ----------
+// ---------- dicas na hora certa: cada uma aparece uma vez e some quando a pessoa sai da área ----------
 const DICA = {
   guerra: ['exe', S => M.inimigos(S, S.eu).length > 0, 'Sua primeira guerra', 'Cada batalha aceita uma ordem sua. Na página do inimigo ficam as operações, o bloqueio naval e a paz. Olhe o cansaço de guerra: quando ele sobe, o povo cobra.'],
   ciencia: ['obr', S => S.dia > 25 && !S.g.sci?.p, 'O laboratório está esperando', 'Abra “Pesquisa do país”, logo abaixo, e escolha um tema. A primeira descoberta leva cerca de um ano.'],
@@ -37,7 +37,9 @@ const DICA = {
   camp: ['cam', () => true, 'A campanha começou', 'Escolha uma mensagem, faça comícios nas regiões divididas e treine para o debate. Os números mudam até o último dia.'],
   mundo: ['mun', S => S.dia > 30, 'O mundo muda sem você', 'Toque num país para ligar, visitar, ajudar ou espionar. Amigos dão acordos e armas. Inimigos dão sanções.'],
 };
+let vista = null; export const dispensa = () => { vista = null; };
 export function dicas(aba) {
-  const S = U.S, dc = S.g.dc || {}, l = Object.entries(DICA).find(([k, d]) => d[0] === aba && !dc[k] && d[1](S)); if (!l) return ''; const [k, [, , t, x]] = l;
+  const S = U.S, dc = S.g.dc || {}; if (!U.lado) return ''; if (vista?.S !== S || vista.aba !== aba) vista = null;
+  if (!vista) { const l = Object.entries(DICA).find(([k, d]) => d[0] === aba && !dc[k] && !jaViu(k) && d[1](S)); if (!l) return ''; vista = { S, aba, k: l[0] }; viu(l[0]); } const k = vista.k, [, , t, x] = DICA[k];
   return `<section class="dicaC" id="dica"><h3>${t}</h3><p>${x}</p><button data-a="dica" data-k="${k}">Entendi</button></section>`;
 }
