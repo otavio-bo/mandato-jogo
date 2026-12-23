@@ -64,4 +64,8 @@ export const PREF = {
 export function lePref() { let g = {}; try { g = JSON.parse(localStorage.getItem('mandato-pref')) || {}; if (g.som == null && localStorage.getItem('mandato-som') === '0') g.som = 0; } catch { } for (const k in PREF) if (PREF[k][1].some(q => q[0] === g[k])) U.pref[k] = g[k]; aplicaPref(); }
 export function aplicaPref() { U.som = !!U.pref.som; document.documentElement.dataset.letra = U.pref.letra; }
 export function mudaPref(k, v) { U.pref[k] = v; aplicaPref(); try { localStorage.setItem('mandato-pref', JSON.stringify(U.pref)); } catch { } }
+// instalar no celular: só faz sentido no site do jogo, fora de outra página e ainda não instalado
+let convite = null; globalThis.addEventListener?.('beforeinstallprompt', e => { e.preventDefault(); convite = e; });
+export const instala = () => { convite?.prompt(); convite = null; };
+export const instalar = () => window.top !== window || matchMedia('(display-mode: standalone)').matches || navigator.standalone ? '' : `<section><h3>Jogar como aplicativo</h3>${convite ? '<p class="sub">O jogo ganha um ícone e abre em tela cheia.</p><div class="ac"><button data-c="instala"><b>Instalar o jogo</b></button></div>' : '<p class="sub">No menu do navegador, toque em “Adicionar à tela inicial” ou “Instalar”. O jogo ganha um ícone e abre em tela cheia.</p>'}</section>`;
 export const opcoes = () => Object.entries(PREF).filter(([k]) => k !== 'moeda' || U.S).map(([k, [n, l]]) => segmento('pref-' + k, n, k === 'moeda' ? [l[0], [1, 'Moeda do país', sobreMoeda(M.D.p[U.S.eu].id)]] : l, U.pref[k])).join('');
