@@ -29,4 +29,5 @@ export function confere(S) { // devolve só as conquistas novas
   const c = conquistas(), novas = []; g(S).rombo ??= (g(S).saldoA ?? 0) < 0 ? 1 : 0; g(S).nota0 ??= G.letra(G.nota(S)); for (const k in CONQ) if (!c[k]) { let ok = false; try { ok = CONQ[k][2](S); } catch { } if (ok) { c[k] = { p: D.p[S.eu].id, d: Date.now() }; novas.push(k); } } if (novas.length) poe('mandato-conq', c); return novas;
 }
 export const governos = () => le('mandato-hist', []);
+export function desarquiva(S) { const h = governos(); if (h[0]?.n === g(S).perfil.nome && h[0].dias === S.dia) { h.shift(); poe('mandato-hist', h); } }
 export function arquiva(S, nota) { if (g(S).arq) return; g(S).arq = 1; const h = governos(); h.unshift({ p: D.p[S.eu].id, n: g(S).perfil.nome, dias: S.dia, nota, f: S.fim?.k || '', e: epoca(S), d: Date.now() }); poe('mandato-hist', h.slice(0, 30)); }

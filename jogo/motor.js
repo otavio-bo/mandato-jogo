@@ -351,7 +351,7 @@ function iaGuerra(S, i) {
     if (j === S.eu && S.dia < 240) continue;
     const terra = fronteira(S, i, j), meu = terra ? poder(S, i) * .8 : Math.min(poder(S, i) * .6, transporte(S, i) * S.n[i].q), dele = S.n[j].ts.reduce((s, t) => s + defesa(S, t), 0) + potAliados(S, j, i) * .5; if (meu / dele > 1.35) op.push([j, r - Math.min(3, meu / dele) * 5 - infa * .3]);
   }
-  if (!op.length) return; op.sort((a, b) => a[1] - b[1]); const j = op[0][0]; if (j === S.eu && gancho.ameaca) return gancho.ameaca(S, i); declarar(S, i, j);
+  if (!op.length) return; op.sort((a, b) => a[1] - b[1]); const j = op[0][0]; if (j === S.eu && aj(S, 'mundo') < .9 && rnd(S) > .4) return; if (j === S.eu && gancho.ameaca) return gancho.ameaca(S, i); declarar(S, i, j);
   if (S.n[j].infa > 55) for (let k = 0; k < D.N; k++) if (k !== i && k !== S.eu && vivo(S, k) && !aliado(S, k, j) && !guerra(S, k, j) && rel(S, k, j) < -35 && D.p[k].fo > 40 && TIPO[D.p[k].tipo].guerra > 0 && rnd(S) < .35 * aj(S, 'mundo')) { emGuerra(S, k, j, i); noticia(S, `${O(k)} ${vb(k, 'entra', 'entram')} na coalizão contra ${o(j)}.`, j === S.eu ? 'eu' : 'guerra', 1); }
 }
 function iaOrdens(S, i) {

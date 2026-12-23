@@ -130,3 +130,4 @@ main,.fechado main,.inicio main{grid-template-columns:minmax(0,1fr);grid-templat
 @media(max-width:420px){#quem b{display:none}#quem{flex:1 1 0;min-width:0;padding-right:0}#quem span{display:block;max-width:46px;font-size:14px;line-height:1.15;color:#fff;white-space:normal}}
 .obj button.link{padding-left:0}
 @media(max-width:380px){#kpis button{padding:0 2px}#kpis b{font-size:16.5px;line-height:1.3}#kpis span{letter-spacing:-.01em}}
+.pesou{background:#fbeeec;border-left:4px solid #b3241a;border-radius:0 10px 10px 0;padding:10px 14px}
